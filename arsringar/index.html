@@ -111,6 +111,8 @@
 
         .lang-switcher {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -123,7 +125,7 @@
         .lang-switcher button {
             background: transparent;
             border: none;
-            padding: 8px 18px;
+            padding: 8px 14px;
             border-radius: 20px;
             cursor: pointer;
             font-family: 'Inter', sans-serif;
@@ -332,6 +334,13 @@
             text-align: center;
             border-top: 1px solid var(--card-border);
         }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
 
         .footer-link {
             color: var(--text-muted);
@@ -366,14 +375,22 @@
         }
 
         /* Logik för Språkväxling via CSS */
-        .lang-sv, .lang-en { display: none; }
+        .lang-sv, .lang-en, .lang-es, .lang-fr, .lang-it, .lang-pt { display: none; }
         
-        html[lang="sv"] .lang-sv { display: block; }
-        html[lang="en"] .lang-en { display: block; }
+        html[lang="sv"] .lang-sv,
+        html[lang="en"] .lang-en,
+        html[lang="es"] .lang-es,
+        html[lang="fr"] .lang-fr,
+        html[lang="it"] .lang-it,
+        html[lang="pt"] .lang-pt { display: block; }
         
         /* Överskrid block för inline-element */
         html[lang="sv"] span.lang-sv, 
-        html[lang="en"] span.lang-en { display: inline; }
+        html[lang="en"] span.lang-en,
+        html[lang="es"] span.lang-es,
+        html[lang="fr"] span.lang-fr,
+        html[lang="it"] span.lang-it,
+        html[lang="pt"] span.lang-pt { display: inline; }
 
         /* Animationer vid sidladdning */
         .fade-up {
@@ -406,6 +423,10 @@
         <div class="lang-switcher">
             <button id="btn-sv" class="active" onclick="setLang('sv')">SV</button>
             <button id="btn-en" onclick="setLang('en')">EN</button>
+            <button id="btn-es" onclick="setLang('es')">ES</button>
+            <button id="btn-fr" onclick="setLang('fr')">FR</button>
+            <button id="btn-it" onclick="setLang('it')">IT</button>
+            <button id="btn-pt" onclick="setLang('pt')">PT</button>
         </div>
     </header>
 
@@ -414,17 +435,25 @@
             <div class="app-icon-container">
                 <div class="app-icon-shadow"></div>
                 <!-- Byt ut src mot vad du döper bildfilen till -->
-                <img src="AppIcon.png" alt="Årsringar App Ikon" class="app-icon" onerror="this.src='https://via.placeholder.com/160/4A7A57/FFFFFF?text=Ikon'">
+                <img src="AppIcon.png" alt="App Icon" class="app-icon" onerror="this.src='https://via.placeholder.com/160/4A7A57/FFFFFF?text=Ikon'">
             </div>
             
             <h1>
                 <span class="lang-sv">Årsringar</span>
                 <span class="lang-en">Heartwood Diary</span>
+                <span class="lang-es">Anillos del tiempo</span>
+                <span class="lang-fr">Bois de Cœur</span>
+                <span class="lang-it">Anelli del tempo</span>
+                <span class="lang-pt">Anéis do Tempo</span>
             </h1>
             
             <p class="tagline">
                 <span class="lang-sv">Dagens tankar. Livets mönster. En flerårsdagbok som fångar hur ditt liv utvecklas över tid.</span>
                 <span class="lang-en">Today's thoughts. Life's patterns. A multi-year diary that captures how your life unfolds over time.</span>
+                <span class="lang-es">Los pensamientos de hoy. Los patrones de la vida. Un diario de varios años que captura cómo se desarrolla tu vida con el tiempo.</span>
+                <span class="lang-fr">Les pensées d'aujourd'hui. Les schémas de la vie. Un journal de plusieurs années qui capture le déroulement de votre vie au fil du temps.</span>
+                <span class="lang-it">I pensieri di oggi. I modelli della vita. Un diario pluriennale che cattura come si svolge la tua vita nel tempo.</span>
+                <span class="lang-pt">Os pensamentos de hoje. Os padrões da vida. Um diário de vários anos que captura como a sua vida se desenrola ao longo do tempo.</span>
             </p>
 
             <a href="#" class="app-store-btn">
@@ -434,6 +463,10 @@
                 <div class="app-store-text">
                     <span class="lang-sv">Hämta i</span>
                     <span class="lang-en">Download on the</span>
+                    <span class="lang-es">Consíguelo en el</span>
+                    <span class="lang-fr">Télécharger dans l'</span>
+                    <span class="lang-it">Scarica su</span>
+                    <span class="lang-pt">Baixar na</span>
                     <strong>App Store</strong>
                 </div>
             </a>
@@ -449,10 +482,18 @@
                     <h3>
                         <span class="lang-sv">Fokus på idag</span>
                         <span class="lang-en">Centered on Today</span>
+                        <span class="lang-es">Centrado en hoy</span>
+                        <span class="lang-fr">Centré sur aujourd'hui</span>
+                        <span class="lang-it">Incentrato su oggi</span>
+                        <span class="lang-pt">Focado no hoje</span>
                     </h3>
                     <p>
                         <span class="lang-sv">En klassisk flerårsdagbok i ett vackert modernt format. Skriv några rader dagligen och se dina personliga mönster träda fram över ett, två eller fem år.</span>
                         <span class="lang-en">A classic multi-year diary in a beautiful modern format. Write a few lines daily and watch your personal patterns emerge over one, two, or five years.</span>
+                        <span class="lang-es">Un clásico diario de varios años en un hermoso formato moderno. Escribe unas líneas cada día y observa cómo emergen tus patrones personales durante uno, dos o cinco años.</span>
+                        <span class="lang-fr">Un journal classique sur plusieurs années dans un beau format moderne. Écrivez quelques lignes chaque jour et regardez vos schémas personnels se dessiner sur un, deux ou cinq ans.</span>
+                        <span class="lang-it">Un classico diario pluriennale in un bellissimo formato moderno. Scrivi poche righe ogni giorno e guarda i tuoi modelli personali emergere nel corso di uno, due o cinque anni.</span>
+                        <span class="lang-pt">Um diário clássico de vários anos num belo formato moderno. Escreva algumas linhas diariamente e veja os seus padrões pessoais emergirem ao longo de um, dois ou cinco anos.</span>
                     </p>
                 </div>
 
@@ -463,10 +504,18 @@
                     <h3>
                         <span class="lang-sv">Rika minnen</span>
                         <span class="lang-en">Rich Media Entries</span>
+                        <span class="lang-es">Entradas multimedia</span>
+                        <span class="lang-fr">Entrées multimédias</span>
+                        <span class="lang-it">Note multimediali</span>
+                        <span class="lang-pt">Anotações com multimídia</span>
                     </h3>
                     <p>
                         <span class="lang-sv">Säg mer än bara ord. Spara foton och röstinspelningar i dina dagliga inlägg för att fånga hela känslan av dina minnen.</span>
                         <span class="lang-en">Go beyond words. Save photos and voice recordings to your daily entries to capture the full essence of your memories.</span>
+                        <span class="lang-es">Ve más allá de las palabras. Guarda fotos y notas de voz en tus entradas diarias para capturar la esencia completa de tus recuerdos.</span>
+                        <span class="lang-fr">Allez au-delà des mots. Enregistrez des photos et des notes vocales dans vos entrées quotidiennes pour capturer toute l'essence de vos souvenirs.</span>
+                        <span class="lang-it">Vai oltre le parole. Salva foto e registrazioni vocali nelle tue note quotidiane per catturare la vera essenza dei tuoi ricordi.</span>
+                        <span class="lang-pt">Vá além das palavras. Guarde fotos e gravações de voz nas suas anotações diárias para capturar a essência dos seus momentos.</span>
                     </p>
                 </div>
 
@@ -477,10 +526,18 @@
                     <h3>
                         <span class="lang-sv">Kontext & väder</span>
                         <span class="lang-en">Context & Weather</span>
+                        <span class="lang-es">Contexto y clima</span>
+                        <span class="lang-fr">Contexte et météo</span>
+                        <span class="lang-it">Contesto e meteo</span>
+                        <span class="lang-pt">Contexto e clima</span>
                     </h3>
                     <p>
                         <span class="lang-sv">Minnen är knutna till vår omgivning. Appen hämtar automatiskt det lokala vädret och hjälper dig minnas exakt känslan av en krispig höstmorgon eller varm sommarkväll.</span>
                         <span class="lang-en">Memories are tied to our surroundings. The app automatically fetches the local weather, helping you recall the exact feeling of a crisp autumn morning or a warm summer evening.</span>
+                        <span class="lang-es">Los recuerdos están ligados a nuestro entorno. La app obtiene automáticamente el clima local, ayudándote a recordar la sensación exacta de una mañana fresca de otoño o una cálida tarde de verano.</span>
+                        <span class="lang-fr">Les souvenirs sont liés à notre environnement. L'application récupère automatiquement la météo locale, vous aidant à vous souvenir de la sensation exacte d'un matin d'automne frais ou d'une chaude soirée d'été.</span>
+                        <span class="lang-it">I ricordi sono legati al nostro ambiente. L'app recupera automaticamente il meteo locale, aiutandoti a ricordare l'esatta sensazione di una fresca mattina autunnale o di una calda serata estiva.</span>
+                        <span class="lang-pt">As memórias estão ligadas ao nosso ambiente. O app obtém automaticamente o clima local, ajudando você a lembrar exatamente a sensação de uma manhã de outono ou uma noite quente de verão.</span>
                     </p>
                 </div>
 
@@ -491,10 +548,18 @@
                     <h3>
                         <span class="lang-sv">Insikter över tid</span>
                         <span class="lang-en">Insights Over Time</span>
+                        <span class="lang-es">Perspectivas con el tiempo</span>
+                        <span class="lang-fr">Aperçus au fil du temps</span>
+                        <span class="lang-it">Insight nel tempo</span>
+                        <span class="lang-pt">Insights ao longo do tempo</span>
                     </h3>
                     <p>
                         <span class="lang-sv">Få en vacker, omfattande överblick över ditt skrivande och dina vanor i takt med att din dagbok växer och du utvecklas år för år.</span>
                         <span class="lang-en">Gain a beautiful, comprehensive overview of your writing and habits as your diary grows year by year.</span>
+                        <span class="lang-es">Obtén una hermosa y completa visión general de tus escritos y hábitos a medida que tu diario crece año tras año.</span>
+                        <span class="lang-fr">Obtenez un bel aperçu complet de votre écriture et de vos habitudes à mesure que votre journal s'enrichit d'année en année.</span>
+                        <span class="lang-it">Ottieni una bellissima panoramica completa della tua scrittura e delle tue abitudini mentre il tuo diario cresce anno dopo anno.</span>
+                        <span class="lang-pt">Tenha uma visão abrangente e bonita da sua escrita e dos seus hábitos à medida que o seu diário cresce a cada ano.</span>
                     </p>
                 </div>
 
@@ -505,10 +570,18 @@
                     <h3>
                         <span class="lang-sv">Privat & säkert</span>
                         <span class="lang-en">Private by Design</span>
+                        <span class="lang-es">Privacidad por diseño</span>
+                        <span class="lang-fr">Conception privée</span>
+                        <span class="lang-it">Privacy by design</span>
+                        <span class="lang-pt">Privado por design</span>
                     </h3>
                     <p>
                         <span class="lang-sv">Din dagbok är din egen. Data sparas enbart lokalt, kan synkas säkert via iCloud och låsas med Face ID. Inga annonser, ingen spårning.</span>
                         <span class="lang-en">Your diary is yours alone. Data is stored strictly locally, can safely sync via iCloud, and lock with Face ID or Touch ID. No ads, no tracking.</span>
+                        <span class="lang-es">Tu diario es solo tuyo. Los datos se guardan estrictamente de forma local, pueden sincronizarse de forma segura a través de iCloud y bloquearse con Face ID o Touch ID. Sin anuncios, sin rastreo.</span>
+                        <span class="lang-fr">Votre journal n'appartient qu'à vous. Les données sont stockées localement, peuvent être synchronisées en toute sécurité via iCloud et verrouillées avec Face ID ou Touch ID. Pas de publicités, pas de suivi.</span>
+                        <span class="lang-it">Il tuo diario è solo tuo. I dati vengono salvati esclusivamente in locale, possono essere sincronizzati in modo sicuro tramite iCloud e protetti con Face ID o Touch ID. Nessuna pubblicità, nessun tracciamento.</span>
+                        <span class="lang-pt">O seu diário é só seu. Os dados são guardados estritamente localmente, podem sincronizar de forma segura pelo iCloud e ser bloqueados com Face ID ou Touch ID. Sem anúncios, sem rastreamento.</span>
                     </p>
                 </div>
 
@@ -519,10 +592,18 @@
                     <h3>
                         <span class="lang-sv">Skriv ut din berättelse</span>
                         <span class="lang-en">Print Your Story</span>
+                        <span class="lang-es">Imprime tu historia</span>
+                        <span class="lang-fr">Imprimez votre histoire</span>
+                        <span class="lang-it">Stampa la tua storia</span>
+                        <span class="lang-pt">Imprima a sua história</span>
                     </h3>
                     <p>
                         <span class="lang-sv">Förvandla dina digitala minnen till en fysisk bok. Med Premium kan du enkelt exportera och skriva ut din flerårsdagbok att spara för framtiden.</span>
                         <span class="lang-en">Turn your digital memories into a tangible keepsake. With Premium, you can easily export and print your multi-year diary.</span>
+                        <span class="lang-es">Convierte tus recuerdos digitales en un recuerdo tangible. Con Premium, puedes exportar e imprimir fácilmente tu diario de varios años.</span>
+                        <span class="lang-fr">Transformez vos souvenirs numériques en un souvenir tangible. Avec Premium, vous pouvez facilement exporter et imprimer votre journal de plusieurs années.</span>
+                        <span class="lang-it">Trasforma i tuoi ricordi digitali in un ricordo tangibile. Con Premium, puoi esportare e stampare facilmente il tuo diario pluriennale.</span>
+                        <span class="lang-pt">Transforme as suas memórias digitais numa recordação tangível. Com o Premium, pode exportar e imprimir facilmente o seu diário de vários anos.</span>
                     </p>
                 </div>
 
@@ -531,10 +612,26 @@
     </main>
 
     <footer class="fade-up delay-3">
-        <a href="privacy.html" class="footer-link">
-            <span class="lang-sv">Integritetspolicy</span>
-            <span class="lang-en">Privacy Policy</span>
-        </a>
+        <div class="footer-links">
+            <a href="privacy.html" class="footer-link">
+                <span class="lang-sv">Integritetspolicy</span>
+                <span class="lang-en">Privacy Policy</span>
+                <span class="lang-es">Política de privacidad</span>
+                <span class="lang-fr">Politique de confidentialité</span>
+                <span class="lang-it">Informativa sulla privacy</span>
+                <span class="lang-pt">Política de Privacidade</span>
+            </a>
+            
+            <a href="#" class="footer-link spam-safe" data-n="info" data-d="digilaw.se">
+                <span class="lang-sv">Support: </span>
+                <span class="lang-en">Support: </span>
+                <span class="lang-es">Soporte: </span>
+                <span class="lang-fr">Assistance: </span>
+                <span class="lang-it">Supporto: </span>
+                <span class="lang-pt">Suporte: </span>
+                <span class="email-text">e-post</span>
+            </a>
+        </div>
     </footer>
 
     <script>
@@ -546,8 +643,13 @@
             document.documentElement.lang = lang;
             
             // Uppdatera knappar
-            document.getElementById('btn-sv').className = lang === 'sv' ? 'active' : '';
-            document.getElementById('btn-en').className = lang === 'en' ? 'active' : '';
+            const langs = ['sv', 'en', 'es', 'fr', 'it', 'pt'];
+            langs.forEach(l => {
+                const btn = document.getElementById('btn-' + l);
+                if (btn) {
+                    btn.className = l === lang ? 'active' : '';
+                }
+            });
             
             // Spara preferens
             try { localStorage.setItem('preferredLang', lang); } catch(e) {}
@@ -562,11 +664,35 @@
                     userLang = stored;
                 } else {
                     const browserLang = navigator.language || navigator.userLanguage;
-                    if (browserLang.startsWith('en')) userLang = 'en';
+                    const baseLang = browserLang.split('-')[0];
+                    const supported = ['sv', 'en', 'es', 'fr', 'it', 'pt'];
+                    if (supported.includes(baseLang)) {
+                        userLang = baseLang;
+                    } else if (browserLang.startsWith('en')) {
+                        userLang = 'en';
+                    }
                 }
             } catch(e) {}
             
             setLang(userLang);
+            
+            // Bygg ihop e-postadressen dynamiskt för att skydda mot spam-bottar
+            // Det bevarar span-taggarna med översättningen ("Support: ") och ändrar enbart ".email-text"
+            document.querySelectorAll('.spam-safe').forEach(function(el) {
+                const name = el.getAttribute('data-n');
+                const domain = el.getAttribute('data-d');
+                if (name && domain) {
+                    const email = name + '@' + domain;
+                    el.href = 'mailto:' + email;
+                    
+                    const textEl = el.querySelector('.email-text');
+                    if (textEl) {
+                        textEl.textContent = email; // Byter ut platshållartexten "e-post"
+                    } else {
+                        el.textContent = email;
+                    }
+                }
+            });
         });
     </script>
 </body>
