@@ -1,384 +1,796 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Privacy Policy for Heartwood Diary.">
-    <title>Privacy Policy | Heartwood Diary</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+    <meta name="description" content="Integritetspolicy för Årsringar / Heartwood Diary.">
+    <title>Integritetspolicy | Årsringar</title>
     <style>
         :root {
-            --bg-color: #fbfaf8;
-            --text-main: #2c352d;
-            --text-muted: #5e6b5f;
-            --accent-green: #5a8c60;
-            --accent-light: #e8efe9;
+            color-scheme: light dark;
+            --paper: #f4efe7;
+            --paper-deep: #ebe1d3;
+            --ink: #201c19;
+            --muted: #655d56;
+            --line: rgba(32, 28, 25, 0.14);
+            --surface: rgba(255, 252, 247, 0.78);
+            --surface-solid: #fffaf3;
+            --sage: #526f5a;
+            --sage-soft: #dfe8de;
+            --clay: #9d5c3d;
+            --shadow: 0 24px 80px rgba(64, 48, 36, 0.12);
+            --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #171513;
+                --paper-deep: #211d19;
+                --ink: #f5efe6;
+                --muted: #c1b7aa;
+                --line: rgba(245, 239, 230, 0.16);
+                --surface: rgba(35, 31, 27, 0.78);
+                --surface-solid: #211d19;
+                --sage: #9fb99e;
+                --sage-soft: #2a352b;
+                --clay: #d19673;
+                --shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+            }
         }
 
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            margin: 0;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 300px),
+                var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Top Navigation */
-        .header-top {
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(32, 28, 25, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(32, 28, 25, 0.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: linear-gradient(180deg, black, transparent 76%);
+        }
+
+        a {
+            color: var(--sage);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 20px 30px;
-            max-width: 800px;
-            margin: 0 auto;
-            width: 100%;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px max(22px, env(safe-area-inset-left)) 14px max(22px, env(safe-area-inset-right));
+            background: color-mix(in srgb, var(--paper) 84%, transparent);
+            border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
         }
 
         .back-link {
-            color: var(--accent-green);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9em;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: opacity 0.2s;
+            gap: 10px;
+            min-height: 38px;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 760;
         }
 
-        .back-link:hover {
-            opacity: 0.7;
+        .back-link::before {
+            content: "<";
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--sage);
         }
 
-        .lang-switcher select {
-            appearance: none;
-            background-color: var(--accent-light);
-            color: var(--accent-green);
-            border: none;
-            padding: 8px 32px 8px 16px;
-            border-radius: 20px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 600;
-            font-size: 0.9em;
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+        }
+
+        .lang-switcher button {
+            width: 38px;
+            height: 30px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
             cursor: pointer;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%235a8c60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
-            background-repeat: no-repeat;
-            background-position: right 14px center;
+            font: 700 0.72rem/1 var(--sans);
+        }
+
+        .lang-switcher button:hover,
+        .lang-switcher button:focus-visible {
+            color: var(--ink);
             outline: none;
         }
 
-        .lang-switcher select:focus {
-            box-shadow: 0 0 0 2px var(--accent-green);
+        .lang-switcher button.active {
+            background: var(--ink);
+            color: var(--paper);
         }
 
-        main {
-            flex: 1;
-            max-width: 800px;
+        .lang-switcher button[data-lang="pt-BR"] {
+            width: 54px;
+        }
+
+        .policy-shell {
+            position: relative;
+            z-index: 1;
+            width: min(980px, 100%);
             margin: 0 auto;
-            padding: 20px 30px 60px;
-            width: 100%;
+            padding: 66px 24px 80px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 48px;
+            padding-bottom: 42px;
+            border-bottom: 1px solid var(--line);
         }
 
         .app-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 22px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 104px;
+            height: 104px;
+            border-radius: 23px;
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--clay);
+            font-size: 0.76rem;
+            font-weight: 820;
+            text-transform: uppercase;
         }
 
         h1 {
-            font-family: 'Lora', serif;
-            font-size: 2.2em;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 10px;
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 3.15rem;
+            line-height: 1.04;
+            font-weight: 560;
         }
 
         .intro {
-            font-family: 'Lora', serif;
-            font-size: 1.2em;
-            font-style: italic;
-            color: var(--text-muted);
+            max-width: 780px;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            line-height: 1.55;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
             margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--accent-light);
+        }
+
+        .summary-card {
+            min-height: 132px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-bottom: 5px;
+            font-family: var(--serif);
+            font-size: 1.12rem;
+            color: var(--ink);
+        }
+
+        .summary-card span {
+            color: var(--muted);
+            font-size: 0.94rem;
         }
 
         .policy-section {
-            margin-bottom: 30px;
+            padding: 30px 0;
+            border-top: 1px solid var(--line);
         }
 
         .policy-section h2 {
-            font-family: 'Lora', serif;
-            font-size: 1.2em;
-            color: var(--accent-green);
-            margin-bottom: 10px;
+            margin: 0 0 12px;
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            line-height: 1.24;
+            font-weight: 620;
         }
 
         .policy-section p {
-            color: var(--text-muted);
-            font-size: 0.95em;
-            line-height: 1.7;
+            margin: 0;
+            max-width: 820px;
+            color: var(--muted);
         }
 
-        .policy-section a {
-            color: var(--accent-green);
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-        }
-        
-        .policy-section a:hover {
-            opacity: 0.8;
+        .policy-section ul {
+            display: grid;
+            gap: 8px;
+            max-width: 820px;
+            margin: 12px 0 0;
+            padding-left: 20px;
+            color: var(--muted);
         }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8em; }
-            .header-top { padding: 20px; }
-            .app-icon { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 20px; }
+        .policy-section li::marker {
+            color: var(--sage);
         }
 
-        /* --- Språkhantering via CSS --- */
-        span[lang] {
-            display: none;
+        .contact-card {
+            margin-top: 32px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--sage-soft) 70%, transparent), var(--surface));
         }
-        html[lang="sv"] span[lang="sv"],
-        html[lang="en"] span[lang="en"],
-        html[lang="es"] span[lang="es"],
-        html[lang="fr"] span[lang="fr"],
-        html[lang="it"] span[lang="it"],
-        html[lang="pt"] span[lang="pt"] {
-            display: inline;
+
+        .contact-card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                align-items: flex-start;
+                padding-top: 14px;
+            }
+
+            .back-link {
+                max-width: 122px;
+                line-height: 1.2;
+            }
+
+            .lang-switcher {
+                flex-wrap: nowrap;
+                justify-content: flex-end;
+                border-radius: 999px;
+                gap: 2px;
+            }
+
+            .lang-switcher button {
+                width: 31px;
+                height: 28px;
+                font-size: 0.68rem;
+            }
+
+            .lang-switcher button[data-lang="pt-BR"] {
+                width: 48px;
+            }
+
+            .policy-shell {
+                padding: 42px 20px 64px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .app-icon {
+                width: 82px;
+                height: 82px;
+                border-radius: 19px;
+            }
+
+            h1 {
+                font-size: 2.35rem;
+            }
+
+            .intro {
+                font-size: 1.12rem;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+    <header class="topbar">
+        <a id="back-link" class="back-link" href="index.html?lang=sv" data-i18n="backLink">Tillbaka</a>
+        <nav class="lang-switcher" aria-label="Language">
+            <button type="button" data-lang="sv">SV</button>
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="es">ES</button>
+            <button type="button" data-lang="fr">FR</button>
+            <button type="button" data-lang="it">IT</button>
+            <button type="button" data-lang="pt-BR">PT-BR</button>
+        </nav>
+    </header>
 
-    <div class="header-top">
-        <a href="index.html" class="back-link">
-            <span>&larr;</span>
-            <span lang="sv">Tillbaka</span>
-            <span lang="en">Back</span>
-            <span lang="es">Atrás</span>
-            <span lang="fr">Retour</span>
-            <span lang="it">Indietro</span>
-            <span lang="pt">Voltar</span>
-        </a>
-        <div class="lang-switcher">
-            <select id="lang-select" onchange="setLang(this.value)">
-                <option value="en">English</option>
-                <option value="sv">Svenska</option>
-                <option value="es">Español</option>
-                <option value="fr">Français</option>
-                <option value="it">Italiano</option>
-                <option value="pt">Português</option>
-            </select>
-        </div>
-    </div>
+    <main class="policy-shell">
+        <section class="hero">
+            <img src="AppIcon.png" alt="" class="app-icon">
+            <div>
+                <p class="eyebrow" data-i18n="eyebrow">Integritet</p>
+                <h1 data-i18n="title">Integritetspolicy</h1>
+                <p class="intro" data-i18n="intro">Årsringar / Heartwood Diary är byggd som en privat, local-first dagbok. Den här policyn beskriver vilken data appen kan hantera, hur den används och vilka Apple-tjänster som kan vara inblandade när du aktiverar vissa funktioner.</p>
+            </div>
+        </section>
 
-    <main>
-        <img src="AppIcon.png" alt="App Icon" class="app-icon">
-        
-        <h1>
-            <span lang="sv">Integritetspolicy</span>
-            <span lang="en">Privacy Policy</span>
-            <span lang="es">Política de privacidad</span>
-            <span lang="fr">Politique de confidentialité</span>
-            <span lang="it">Informativa sulla privacy</span>
-            <span lang="pt">Política de Privacidade</span>
-        </h1>
-        
-        <p class="intro">
-            <span lang="sv">Din integritet är viktig för oss.</span>
-            <span lang="en">Your privacy matters to us.</span>
-            <span lang="es">Tu privacidad es importante para nosotros.</span>
-            <span lang="fr">Ta vie privée est précieuse pour nous.</span>
-            <span lang="it">La tua privacy è importante per noi.</span>
-            <span lang="pt">Sua privacidade é importante para nós.</span>
-        </p>
+        <section class="summary" aria-label="Privacy summary">
+            <div class="summary-card">
+                <strong data-i18n="summaryOneTitle">Inget konto</strong>
+                <span data-i18n="summaryOneText">Du behöver inte skapa ett konto hos Digilaw för att använda appen.</span>
+            </div>
+            <div class="summary-card">
+                <strong data-i18n="summaryTwoTitle">Ingen spårning</strong>
+                <span data-i18n="summaryTwoText">Appen använder inte annonser, annonsnätverk eller tredjepartsanalys.</span>
+            </div>
+            <div class="summary-card">
+                <strong data-i18n="summaryThreeTitle">Local-first</strong>
+                <span data-i18n="summaryThreeText">Dagboken lagras främst på din enhet och kan synkas via ditt privata iCloud om du aktiverar det.</span>
+            </div>
+        </section>
 
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Vad vi lagrar</span>
-                <span lang="en">What we store</span>
-                <span lang="es">Lo que almacenamos</span>
-                <span lang="fr">Ce que nous conservons</span>
-                <span lang="it">Cosa conserviamo</span>
-                <span lang="pt">O que guardamos</span>
-            </h2>
+        <section class="policy-section">
+            <h2 data-i18n="updatedTitle">Senast uppdaterad</h2>
+            <p data-i18n="updatedText">5 juli 2026. Policyn gäller Årsringar / Heartwood Diary för iPhone och iPad.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="storedTitle">Data appen kan lagra</h2>
+            <p data-i18n="storedText">Dina dagboksinlägg, stämningar, foton, röstanteckningar, datum, nedräkningar, årsdagar, väderuppgifter, platsnamn och lokalt skapade analysmetadata för insikter kan lagras i appen på din enhet.</p>
+            <ul>
+                <li data-i18n="storedItemOne">Analysmetadata kan till exempel omfatta språk, ordantal, känsloton och återkommande namn.</li>
+                <li data-i18n="storedItemTwo">Dagboksinnehåll skickas inte till utvecklarstyrda servrar.</li>
+                <li data-i18n="storedItemThree">Appen kräver inget konto hos Digilaw.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="icloudTitle">iCloud-synk</h2>
+            <p data-i18n="icloudText">Om du aktiverar iCloud-synk lagras dagboken i ditt privata iCloud-konto via Apples CloudKit så att den kan synkas mellan dina enheter. Vissa mindre appinställningar kan också synkas via iCloud.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="locationTitle">Plats och väder</h2>
+            <p data-i18n="locationText">Om du aktiverar plats eller väder använder appen din aktuella plats tillfälligt för att fråga Apple Weather/WeatherKit efter väder och Apples platstjänster efter ett platsnamn. Väderuppgifter och platsnamn kan sparas med inlägget. Råa GPS-koordinater sparas inte i dagboksmodellen.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="purchasesTitle">Köp och Premium</h2>
+            <p data-i18n="purchasesText">Köp och prenumerationer hanteras av Apple via StoreKit. Appen kan läsa och lokalt cachelagra köpstatus för att låsa upp Premium-funktioner. Digilaw samlar inte in betal- eller kortuppgifter.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="exportsTitle">Säkerhetskopior och export</h2>
+            <p data-i18n="exportsText">Säkerhetskopior och exporter kan innehålla samma typer av dagboksdata som appen lagrar, inklusive text, foton, ljud, väder, platsnamn och analysmetadata. De kräver lösenord och krypteras innan de sparas eller delas.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="analysisTitle">Lokal analys och val</h2>
+            <p data-i18n="analysisText">Insiktsanalysen körs lokalt på din enhet. Du kan stänga av lokal AI-analys och personbaserade insikter i appens inställningar. Appen använder inte statistikverktyg, annonsnätverk eller tredjepartsspårning för dagboksinnehåll.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="biometricTitle">Face ID och Touch ID</h2>
+            <p data-i18n="biometricText">Om du låser appen med Face ID eller Touch ID används iOS inbyggda skydd. Biometrisk data hanteras av systemet och lämnar inte din enhet till appen eller Digilaw.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="retentionTitle">Radering och lagringstid</h2>
+            <p data-i18n="retentionText">Dagboksdata finns kvar tills du själv raderar inlägg, tar bort exporter eller avinstallerar appen. Data som synkas via iCloud kan även behöva hanteras i dina iCloud-inställningar. Delade exporter ligger utanför appens kontroll när du har sparat eller skickat dem vidare.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2 data-i18n="thirdPartyTitle">Tredje parter</h2>
+            <p data-i18n="thirdPartyText">Appen använder Apple-tjänster för iCloud, WeatherKit, platstjänster, StoreKit och biometriskt skydd när dessa funktioner används. Apples behandling av data styrs av Apples villkor och integritetspolicy.</p>
+        </section>
+
+        <section class="contact-card">
+            <h2 data-i18n="contactTitle">Kontakt</h2>
             <p>
-                <span lang="sv">Dina dagboksinlägg, stämningar, bilder, ljudfiler, datum, väderuppgifter, platsnamn och lokalt skapade analysmetadata för insikter lagras i appen på din enhet. Analysmetadata kan omfatta språk, ordantal, känsloton och återkommande namn. Appen kräver inget konto.</span>
-                <span lang="en">Your diary entries, moods, photos, audio files, dates, weather details, place names, and locally generated insight metadata are stored in the app on your device. Insight metadata can include language, word counts, mood tone, and recurring names. The app does not require an account.</span>
-                <span lang="es">Tus entradas del diario, estados de ánimo, fotos, archivos de audio, fechas, datos del tiempo, nombres de lugares y metadatos de análisis generados localmente para insights se guardan en la app en tu dispositivo. Estos metadatos pueden incluir idioma, recuentos de palabras, tono emocional y nombres recurrentes. La app no requiere una cuenta.</span>
-                <span lang="fr">Tes entrées de journal, tes humeurs, tes photos, tes fichiers audio, les dates, les détails météo, les noms de lieux et les métadonnées d'analyse générées localement pour les insights sont stockés dans l'app sur ton appareil. Ces métadonnées peuvent inclure la langue, le nombre de mots, l'ambiance et les noms qui reviennent. L'app ne nécessite aucun compte.</span>
-                <span lang="it">Le note del diario, gli stati d'animo, le foto, i file audio, le date, i dettagli meteo, i nomi dei luoghi e i metadati di analisi generati localmente per gli insight vengono salvati nell'app sul tuo dispositivo. Questi metadati possono includere lingua, conteggi delle parole, atmosfera emotiva e nomi ricorrenti. L'app non richiede un account.</span>
-                <span lang="pt">Suas anotações do diário, humores, fotos, arquivos de áudio, datas, dados do clima, nomes de locais e metadados de análise gerados localmente para insights ficam salvos no app no seu dispositivo. Esses metadados podem incluir idioma, contagens de palavras, clima emocional e nomes recorrentes. O app não requer conta.</span>
+                <span data-i18n="contactText">Frågor om integritet eller datahantering?</span>
+                <a href="#" class="spam-safe" data-u="aW5mbw" data-h="ZGlnaWxhdy5zZQ">e-post</a>
             </p>
-        </div>
+        </section>
 
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">iCloud</span>
-                <span lang="en">iCloud</span>
-                <span lang="es">iCloud</span>
-                <span lang="fr">iCloud</span>
-                <span lang="it">iCloud</span>
-                <span lang="pt">iCloud</span>
-            </h2>
-            <p>
-                <span lang="sv">Om du aktiverar iCloud-synk sparas dagboken i ditt privata iCloud-konto så att den kan synkas mellan dina enheter. Vissa små appinställningar kan också synkas via iCloud.</span>
-                <span lang="en">If you turn on iCloud sync, your diary is stored in your private iCloud account so it can sync between your devices. Some small app settings may also sync through iCloud.</span>
-                <span lang="es">Si activas la sincronización con iCloud, el diario se guarda en tu cuenta privada de iCloud para poder sincronizarse entre tus dispositivos. Algunos ajustes pequeños de la app también pueden sincronizarse mediante iCloud.</span>
-                <span lang="fr">Si tu actives la synchronisation iCloud, ton journal est enregistré dans ton compte iCloud privé afin de se synchroniser entre tes appareils. Certains petits réglages de l'app peuvent aussi se synchroniser via iCloud.</span>
-                <span lang="it">Se attivi la sincronizzazione iCloud, il diario viene salvato nel tuo account iCloud privato per sincronizzarsi tra i tuoi dispositivi. Alcune piccole impostazioni dell'app possono sincronizzarsi anche tramite iCloud.</span>
-                <span lang="pt">Se você ativar a sincronização com o iCloud, o diário fica salvo na sua conta privada do iCloud para sincronizar entre seus dispositivos. Algumas configurações pequenas do app também podem sincronizar pelo iCloud.</span>
-            </p>
-        </div>
-
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Plats och väder</span>
-                <span lang="en">Location and weather</span>
-                <span lang="es">Lugar y tiempo</span>
-                <span lang="fr">Lieu et météo</span>
-                <span lang="it">Posizione e meteo</span>
-                <span lang="pt">Localização e clima</span>
-            </h2>
-            <p>
-                <span lang="sv">Om du aktiverar plats eller väder använder appen din aktuella plats tillfälligt för att fråga Apple Weather efter väder och Apples platstjänster efter ett platsnamn. Väderuppgifter och platsnamnet kan sparas med inlägget. Dagboken sparar inte dina exakta koordinater.</span>
-                <span lang="en">If you enable location or weather, the app uses your current location temporarily to ask Apple Weather for weather and Apple location services for a place name. Weather details and the place name may be saved with the entry. The diary does not save your exact coordinates.</span>
-                <span lang="es">Si activas ubicación o tiempo, la app usa temporalmente tu ubicación actual para consultar el tiempo en Apple Weather y un nombre de lugar en los servicios de ubicación de Apple. Los datos del tiempo y el nombre del lugar pueden guardarse con la entrada. El diario no guarda tus coordenadas exactas.</span>
-                <span lang="fr">Si tu actives le lieu ou la météo, l'app utilise temporairement ta position actuelle pour demander la météo à Apple Weather et un nom de lieu aux services de localisation d'Apple. Les détails météo et le nom du lieu peuvent être enregistrés avec l'entrée. Le journal n'enregistre pas tes coordonnées exactes.</span>
-                <span lang="it">Se attivi posizione o meteo, l'app usa temporaneamente la tua posizione attuale per chiedere il meteo ad Apple Weather e un nome di luogo ai servizi di localizzazione Apple. I dettagli meteo e il nome del luogo possono essere salvati con la nota. Il diario non salva le tue coordinate esatte.</span>
-                <span lang="pt">Se você ativar localização ou clima, o app usa temporariamente sua localização atual para consultar o Apple Weather sobre o clima e os serviços de localização da Apple sobre um nome de local. Dados do clima e o nome do local podem ser salvos com a anotação. O diário não salva suas coordenadas exatas.</span>
-            </p>
-        </div>
-
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Säkerhetskopior och export</span>
-                <span lang="en">Backups and exports</span>
-                <span lang="es">Copias de seguridad y exportaciones</span>
-                <span lang="fr">Sauvegardes et exportations</span>
-                <span lang="it">Backup ed esportazioni</span>
-                <span lang="pt">Backups e exportações</span>
-            </h2>
-            <p>
-                <span lang="sv">Säkerhetskopior och exporter kan innehålla inlägg, bilder, ljud, väder, platsnamn och analysmetadata. De kräver lösenord och krypteras innan de sparas eller delas.</span>
-                <span lang="en">Backups and exports can include entries, photos, audio, weather, place names, and insight metadata. They require a password and are encrypted before they are saved or shared.</span>
-                <span lang="es">Las copias de seguridad y exportaciones pueden incluir entradas, fotos, audio, tiempo, nombres de lugares y metadatos de análisis. Requieren contraseña y se cifran antes de guardarse o compartirse.</span>
-                <span lang="fr">Les sauvegardes et exportations peuvent inclure des entrées, photos, fichiers audio, météo, noms de lieux et métadonnées d'analyse. Elles nécessitent un mot de passe et sont chiffrées avant d’être enregistrées ou partagées.</span>
-                <span lang="it">Backup ed esportazioni possono includere note, foto, audio, meteo, nomi di luoghi e metadati di analisi. Richiedono una password e vengono crittografati prima di essere salvati o condivisi.</span>
-                <span lang="pt">Backups e exportações podem incluir anotações, fotos, áudio, clima, nomes de locais e metadados de análise. Eles exigem senha e são criptografados antes de serem salvos ou compartilhados.</span>
-            </p>
-        </div>
-
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Lokal analys och spårning</span>
-                <span lang="en">Local analysis and tracking</span>
-                <span lang="es">Análisis local y seguimiento</span>
-                <span lang="fr">Analyse locale et suivi</span>
-                <span lang="it">Analisi locale e tracciamento</span>
-                <span lang="pt">Análise local e rastreamento</span>
-            </h2>
-            <p>
-                <span lang="sv">Insiktsanalysen körs lokalt på din enhet. Du kan stänga av lokal AI-analys och personbaserade insikter i Inställningar. Vi använder inte statistikverktyg, annonsnätverk eller tredjepartsspårning för dagboksinnehåll. Köp hanteras av Apple.</span>
-                <span lang="en">Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in Settings. We do not use analytics tools, ad networks, or third-party tracking for diary content. Purchases are handled by Apple.</span>
-                <span lang="es">El análisis de insights se ejecuta localmente en tu dispositivo. Puedes desactivar el análisis local con IA y los insights sobre personas en Ajustes. No utilizamos herramientas de análisis, redes publicitarias ni seguimiento de terceros para el contenido del diario. Las compras las gestiona Apple.</span>
-                <span lang="fr">L'analyse des insights s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les insights liés aux personnes dans Réglages. Nous n'utilisons aucun outil d'analyse, réseau publicitaire ou suivi tiers pour le contenu de ton journal. Les achats sont traités par Apple.</span>
-                <span lang="it">L'analisi degli insight viene eseguita localmente sul tuo dispositivo. Puoi disattivare l'analisi IA locale e gli insight basati sulle persone nelle Impostazioni. Non usiamo strumenti di analisi, reti pubblicitarie o tracciamenti di terze parti per i contenuti del tuo diario. Gli acquisti sono gestiti da Apple.</span>
-                <span lang="pt">A análise de insights roda localmente no seu dispositivo. Você pode desativar a análise local com IA e os insights baseados em pessoas em Ajustes. Não usamos ferramentas de estatística, redes de anúncios nem rastreamento de terceiros para o conteúdo do diário. Compras são processadas pela Apple.</span>
-            </p>
-        </div>
-
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Face ID / Touch ID</span>
-                <span lang="en">Face ID / Touch ID</span>
-                <span lang="es">Face ID / Touch ID</span>
-                <span lang="fr">Face ID / Touch ID</span>
-                <span lang="it">Face ID / Touch ID</span>
-                <span lang="pt">Face ID / Touch ID</span>
-            </h2>
-            <p>
-                <span lang="sv">Upplåsning sker med iOS inbyggda skydd. Biometrisk data lämnar aldrig din enhet.</span>
-                <span lang="en">Unlocking uses built-in iOS protection. Biometric data never leaves your device.</span>
-                <span lang="es">El desbloqueo usa la protección integrada de iOS. Los datos biométricos nunca salen de tu dispositivo.</span>
-                <span lang="fr">Le déverrouillage utilise la protection intégrée d'iOS. Tes données biométriques ne quittent jamais ton appareil.</span>
-                <span lang="it">Lo sblocco usa la protezione integrata di iOS. I dati biometrici non lasciano mai il tuo dispositivo.</span>
-                <span lang="pt">O desbloqueio é feito com a proteção integrada do iOS. Seus dados biométricos nunca saem do seu dispositivo.</span>
-            </p>
-        </div>
-
-        <div class="policy-section">
-            <h2>
-                <span lang="sv">Kontakt</span>
-                <span lang="en">Contact</span>
-                <span lang="es">Contacto</span>
-                <span lang="fr">Contact</span>
-                <span lang="it">Contatti</span>
-                <span lang="pt">Contato</span>
-            </h2>
-            <p>
-                <span lang="sv">Frågor om integritet? Kontakta oss på <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">e-post</a>.</span>
-                <span lang="en">Questions about privacy? Contact us at <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">email</a>.</span>
-                <span lang="es">¿Tienes preguntas sobre la privacidad? Contáctanos en <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">correo electrónico</a>.</span>
-                <span lang="fr">Des questions sur la confidentialité ? Contacte-nous à l'adresse <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">e-mail</a>.</span>
-                <span lang="it">Hai domande sulla privacy? Contattaci all'indirizzo <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">email</a>.</span>
-                <span lang="pt">Tem dúvidas sobre privacidade? Entre em contato pelo <a href="#" class="spam-safe" data-n="info" data-d="digilaw.se">e-mail</a>.</span>
-            </p>
-        </div>
+        <footer>
+            <span data-i18n="footerText">Digilaw Sverige AB</span>
+        </footer>
     </main>
 
     <script>
-        const titles = {
-            'sv': 'Integritetspolicy | Årssringar',
-            'en': 'Privacy Policy | Heartwood Diary',
-            'es': 'Política de privacidad | Heartwood Diary',
-            'fr': 'Politique de confidentialité | Heartwood Diary',
-            'it': 'Informativa sulla privacy | Heartwood Diary',
-            'pt': 'Política de Privacidade | Heartwood Diary'
+        const supportedLanguages = ["sv", "en", "es", "fr", "it", "pt-BR"];
+        const copy = {
+            sv: {
+                pageTitle: "Integritetspolicy | Årsringar",
+                metaDescription: "Integritetspolicy för Årsringar / Heartwood Diary.",
+                backLink: "Tillbaka",
+                eyebrow: "Integritet",
+                title: "Integritetspolicy",
+                intro: "Årsringar / Heartwood Diary är byggd som en privat, local-first dagbok. Den här policyn beskriver vilken data appen kan hantera, hur den används och vilka Apple-tjänster som kan vara inblandade när du aktiverar vissa funktioner.",
+                summaryOneTitle: "Inget konto",
+                summaryOneText: "Du behöver inte skapa ett konto hos Digilaw för att använda appen.",
+                summaryTwoTitle: "Ingen spårning",
+                summaryTwoText: "Appen använder inte annonser, annonsnätverk eller tredjepartsanalys.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Dagboken lagras främst på din enhet och kan synkas via ditt privata iCloud om du aktiverar det.",
+                updatedTitle: "Senast uppdaterad",
+                updatedText: "5 juli 2026. Policyn gäller Årsringar / Heartwood Diary för iPhone och iPad.",
+                storedTitle: "Data appen kan lagra",
+                storedText: "Dina dagboksinlägg, stämningar, foton, röstanteckningar, datum, nedräkningar, årsdagar, väderuppgifter, platsnamn och lokalt skapade analysmetadata för insikter kan lagras i appen på din enhet.",
+                storedItemOne: "Analysmetadata kan till exempel omfatta språk, ordantal, känsloton och återkommande namn.",
+                storedItemTwo: "Dagboksinnehåll skickas inte till utvecklarstyrda servrar.",
+                storedItemThree: "Appen kräver inget konto hos Digilaw.",
+                icloudTitle: "iCloud-synk",
+                icloudText: "Om du aktiverar iCloud-synk lagras dagboken i ditt privata iCloud-konto via Apples CloudKit så att den kan synkas mellan dina enheter. Vissa mindre appinställningar kan också synkas via iCloud.",
+                locationTitle: "Plats och väder",
+                locationText: "Om du aktiverar plats eller väder använder appen din aktuella plats tillfälligt för att fråga Apple Weather/WeatherKit efter väder och Apples platstjänster efter ett platsnamn. Väderuppgifter och platsnamn kan sparas med inlägget. Råa GPS-koordinater sparas inte i dagboksmodellen.",
+                purchasesTitle: "Köp och Premium",
+                purchasesText: "Köp och prenumerationer hanteras av Apple via StoreKit. Appen kan läsa och lokalt cachelagra köpstatus för att låsa upp Premium-funktioner. Digilaw samlar inte in betal- eller kortuppgifter.",
+                exportsTitle: "Säkerhetskopior och export",
+                exportsText: "Säkerhetskopior och exporter kan innehålla samma typer av dagboksdata som appen lagrar, inklusive text, foton, ljud, väder, platsnamn och analysmetadata. De kräver lösenord och krypteras innan de sparas eller delas.",
+                analysisTitle: "Lokal analys och val",
+                analysisText: "Insiktsanalysen körs lokalt på din enhet. Du kan stänga av lokal AI-analys och personbaserade insikter i appens inställningar. Appen använder inte statistikverktyg, annonsnätverk eller tredjepartsspårning för dagboksinnehåll.",
+                biometricTitle: "Face ID och Touch ID",
+                biometricText: "Om du låser appen med Face ID eller Touch ID används iOS inbyggda skydd. Biometrisk data hanteras av systemet och lämnar inte din enhet till appen eller Digilaw.",
+                retentionTitle: "Radering och lagringstid",
+                retentionText: "Dagboksdata finns kvar tills du själv raderar inlägg, tar bort exporter eller avinstallerar appen. Data som synkas via iCloud kan även behöva hanteras i dina iCloud-inställningar. Delade exporter ligger utanför appens kontroll när du har sparat eller skickat dem vidare.",
+                thirdPartyTitle: "Tredje parter",
+                thirdPartyText: "Appen använder Apple-tjänster för iCloud, WeatherKit, platstjänster, StoreKit och biometriskt skydd när dessa funktioner används. Apples behandling av data styrs av Apples villkor och integritetspolicy.",
+                contactTitle: "Kontakt",
+                contactText: "Frågor om integritet eller datahantering?",
+                footerText: "Digilaw Sverige AB"
+            },
+            en: {
+                pageTitle: "Privacy Policy | Heartwood Diary",
+                metaDescription: "Privacy Policy for Heartwood Diary.",
+                backLink: "Back",
+                eyebrow: "Privacy",
+                title: "Privacy Policy",
+                intro: "Heartwood Diary is built as a private, local-first diary. This policy explains what data the app may handle, how it is used, and which Apple services may be involved when you enable certain features.",
+                summaryOneTitle: "No account",
+                summaryOneText: "You do not need to create a Digilaw account to use the app.",
+                summaryTwoTitle: "No tracking",
+                summaryTwoText: "The app does not use ads, ad networks, or third-party analytics.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Your diary is stored primarily on your device and can sync through your private iCloud if you enable it.",
+                updatedTitle: "Last updated",
+                updatedText: "July 5, 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
+                storedTitle: "Data the app may store",
+                storedText: "Your diary entries, moods, photos, voice notes, dates, countdowns, anniversaries, weather details, place names, and locally generated insight metadata may be stored in the app on your device.",
+                storedItemOne: "Insight metadata can include language, word counts, mood tone, and recurring names.",
+                storedItemTwo: "Diary content is not sent to developer-operated servers.",
+                storedItemThree: "The app does not require a Digilaw account.",
+                icloudTitle: "iCloud sync",
+                icloudText: "If you enable iCloud sync, your diary is stored in your private iCloud account through Apple's CloudKit so it can sync between your devices. Some small app settings may also sync through iCloud.",
+                locationTitle: "Location and weather",
+                locationText: "If you enable location or weather, the app temporarily uses your current location to ask Apple Weather/WeatherKit for weather and Apple location services for a place name. Weather details and place names may be saved with the entry. Raw GPS coordinates are not stored in the diary model.",
+                purchasesTitle: "Purchases and Premium",
+                purchasesText: "Purchases and subscriptions are handled by Apple through StoreKit. The app may read and locally cache purchase status to unlock Premium features. Digilaw does not collect payment card or billing details.",
+                exportsTitle: "Backups and exports",
+                exportsText: "Backups and exports may contain the same kinds of diary data that the app stores, including text, photos, audio, weather, place names, and insight metadata. They require a password and are encrypted before they are saved or shared.",
+                analysisTitle: "Local analysis and choices",
+                analysisText: "Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in the app settings. The app does not use analytics tools, ad networks, or third-party tracking for diary content.",
+                biometricTitle: "Face ID and Touch ID",
+                biometricText: "If you lock the app with Face ID or Touch ID, built-in iOS protection is used. Biometric data is handled by the system and is not provided to the app or Digilaw.",
+                retentionTitle: "Deletion and retention",
+                retentionText: "Diary data remains until you delete entries, delete exports, or uninstall the app. Data synced through iCloud may also need to be managed in your iCloud settings. Shared exports are outside the app's control once you save or send them elsewhere.",
+                thirdPartyTitle: "Third parties",
+                thirdPartyText: "The app uses Apple services for iCloud, WeatherKit, location services, StoreKit, and biometric protection when those features are used. Apple's processing of data is governed by Apple's terms and privacy policy.",
+                contactTitle: "Contact",
+                contactText: "Questions about privacy or data handling?",
+                footerText: "Digilaw Sverige AB"
+            },
+            es: {
+                pageTitle: "Política de privacidad | Heartwood Diary",
+                metaDescription: "Política de privacidad de Heartwood Diary.",
+                backLink: "Volver",
+                eyebrow: "Privacidad",
+                title: "Política de privacidad",
+                intro: "Heartwood Diary está creado como un diario privado y local-first. Esta política explica qué datos puede manejar la app, cómo se usan y qué servicios de Apple pueden intervenir cuando activas ciertas funciones.",
+                summaryOneTitle: "Sin cuenta",
+                summaryOneText: "No necesitas crear una cuenta de Digilaw para usar la app.",
+                summaryTwoTitle: "Sin rastreo",
+                summaryTwoText: "La app no usa anuncios, redes publicitarias ni análisis de terceros.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Tu diario se guarda principalmente en tu dispositivo y puede sincronizarse mediante tu iCloud privado si lo activas.",
+                updatedTitle: "Última actualización",
+                updatedText: "5 de julio de 2026. Esta política se aplica a Heartwood Diary para iPhone y iPad.",
+                storedTitle: "Datos que la app puede guardar",
+                storedText: "Tus entradas del diario, estados de ánimo, fotos, notas de voz, fechas, cuentas atrás, aniversarios, datos del tiempo, nombres de lugares y metadatos de insights generados localmente pueden guardarse en la app en tu dispositivo.",
+                storedItemOne: "Los metadatos de insights pueden incluir idioma, recuentos de palabras, tono emocional y nombres recurrentes.",
+                storedItemTwo: "El contenido del diario no se envía a servidores operados por el desarrollador.",
+                storedItemThree: "La app no requiere una cuenta de Digilaw.",
+                icloudTitle: "Sincronización con iCloud",
+                icloudText: "Si activas la sincronización con iCloud, el diario se guarda en tu cuenta privada de iCloud mediante Apple CloudKit para sincronizarse entre tus dispositivos. Algunos ajustes pequeños de la app también pueden sincronizarse mediante iCloud.",
+                locationTitle: "Ubicación y clima",
+                locationText: "Si activas ubicación o clima, la app usa temporalmente tu ubicación actual para consultar Apple Weather/WeatherKit y los servicios de ubicación de Apple para obtener un nombre de lugar. Los datos del clima y los nombres de lugares pueden guardarse con la entrada. Las coordenadas GPS sin procesar no se guardan en el modelo del diario.",
+                purchasesTitle: "Compras y Premium",
+                purchasesText: "Las compras y suscripciones las gestiona Apple mediante StoreKit. La app puede leer y guardar localmente el estado de compra para desbloquear funciones Premium. Digilaw no recopila datos de tarjetas ni de facturación.",
+                exportsTitle: "Copias de seguridad y exportaciones",
+                exportsText: "Las copias de seguridad y exportaciones pueden contener los mismos tipos de datos que la app guarda, incluyendo texto, fotos, audio, clima, nombres de lugares y metadatos de insights. Requieren contraseña y se cifran antes de guardarse o compartirse.",
+                analysisTitle: "Análisis local y opciones",
+                analysisText: "El análisis de insights se ejecuta localmente en tu dispositivo. Puedes desactivar el análisis local con IA y los insights basados en personas en los ajustes de la app. La app no usa herramientas de análisis, redes publicitarias ni seguimiento de terceros para el contenido del diario.",
+                biometricTitle: "Face ID y Touch ID",
+                biometricText: "Si bloqueas la app con Face ID o Touch ID, se usa la protección integrada de iOS. Los datos biométricos los gestiona el sistema y no se entregan a la app ni a Digilaw.",
+                retentionTitle: "Eliminación y conservación",
+                retentionText: "Los datos del diario permanecen hasta que eliminas entradas, eliminas exportaciones o desinstalas la app. Los datos sincronizados mediante iCloud también pueden requerir gestión en tus ajustes de iCloud. Las exportaciones compartidas quedan fuera del control de la app cuando las guardas o envías a otro lugar.",
+                thirdPartyTitle: "Terceros",
+                thirdPartyText: "La app usa servicios de Apple para iCloud, WeatherKit, ubicación, StoreKit y protección biométrica cuando se usan esas funciones. El tratamiento de datos por Apple se rige por sus términos y política de privacidad.",
+                contactTitle: "Contacto",
+                contactText: "¿Preguntas sobre privacidad o tratamiento de datos?",
+                footerText: "Digilaw Sverige AB"
+            },
+            fr: {
+                pageTitle: "Politique de confidentialité | Heartwood Diary",
+                metaDescription: "Politique de confidentialité de Heartwood Diary.",
+                backLink: "Retour",
+                eyebrow: "Confidentialité",
+                title: "Politique de confidentialité",
+                intro: "Heartwood Diary est conçu comme un journal privé et local-first. Cette politique explique quelles données l'app peut traiter, comment elles sont utilisées et quels services Apple peuvent intervenir lorsque tu actives certaines fonctions.",
+                summaryOneTitle: "Aucun compte",
+                summaryOneText: "Tu n'as pas besoin de créer un compte Digilaw pour utiliser l'app.",
+                summaryTwoTitle: "Aucun suivi",
+                summaryTwoText: "L'app n'utilise pas de publicité, de réseau publicitaire ni d'analyse tierce.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Ton journal est principalement stocké sur ton appareil et peut se synchroniser via ton iCloud privé si tu l'actives.",
+                updatedTitle: "Dernière mise à jour",
+                updatedText: "5 juillet 2026. Cette politique s'applique à Heartwood Diary pour iPhone et iPad.",
+                storedTitle: "Données que l'app peut stocker",
+                storedText: "Tes entrées de journal, humeurs, photos, notes vocales, dates, comptes à rebours, anniversaires, données météo, noms de lieux et métadonnées d'insights générées localement peuvent être stockés dans l'app sur ton appareil.",
+                storedItemOne: "Les métadonnées d'insights peuvent inclure la langue, le nombre de mots, la tonalité émotionnelle et les noms récurrents.",
+                storedItemTwo: "Le contenu du journal n'est pas envoyé à des serveurs opérés par le développeur.",
+                storedItemThree: "L'app ne nécessite aucun compte Digilaw.",
+                icloudTitle: "Synchronisation iCloud",
+                icloudText: "Si tu actives la synchronisation iCloud, ton journal est stocké dans ton compte iCloud privé via CloudKit d'Apple afin de se synchroniser entre tes appareils. Certains petits réglages de l'app peuvent aussi se synchroniser via iCloud.",
+                locationTitle: "Lieu et météo",
+                locationText: "Si tu actives le lieu ou la météo, l'app utilise temporairement ta position actuelle pour demander la météo à Apple Weather/WeatherKit et un nom de lieu aux services de localisation Apple. Les données météo et noms de lieux peuvent être enregistrés avec l'entrée. Les coordonnées GPS brutes ne sont pas stockées dans le modèle du journal.",
+                purchasesTitle: "Achats et Premium",
+                purchasesText: "Les achats et abonnements sont gérés par Apple via StoreKit. L'app peut lire et mettre en cache localement l'état d'achat pour débloquer les fonctions Premium. Digilaw ne collecte pas de données de paiement ou de carte.",
+                exportsTitle: "Sauvegardes et exports",
+                exportsText: "Les sauvegardes et exports peuvent contenir les mêmes types de données que l'app stocke, y compris texte, photos, audio, météo, noms de lieux et métadonnées d'insights. Ils nécessitent un mot de passe et sont chiffrés avant d'être enregistrés ou partagés.",
+                analysisTitle: "Analyse locale et choix",
+                analysisText: "L'analyse des insights s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les insights liés aux personnes dans les réglages de l'app. L'app n'utilise pas d'outils d'analyse, de réseaux publicitaires ni de suivi tiers pour le contenu du journal.",
+                biometricTitle: "Face ID et Touch ID",
+                biometricText: "Si tu verrouilles l'app avec Face ID ou Touch ID, la protection intégrée d'iOS est utilisée. Les données biométriques sont gérées par le système et ne sont pas transmises à l'app ni à Digilaw.",
+                retentionTitle: "Suppression et conservation",
+                retentionText: "Les données du journal restent jusqu'à ce que tu supprimes des entrées, supprimes des exports ou désinstalles l'app. Les données synchronisées via iCloud peuvent aussi devoir être gérées dans tes réglages iCloud. Les exports partagés échappent au contrôle de l'app une fois enregistrés ou envoyés ailleurs.",
+                thirdPartyTitle: "Tiers",
+                thirdPartyText: "L'app utilise les services Apple pour iCloud, WeatherKit, les services de localisation, StoreKit et la protection biométrique lorsque ces fonctions sont utilisées. Le traitement des données par Apple est régi par les conditions et la politique de confidentialité d'Apple.",
+                contactTitle: "Contact",
+                contactText: "Des questions sur la confidentialité ou le traitement des données ?",
+                footerText: "Digilaw Sverige AB"
+            },
+            it: {
+                pageTitle: "Informativa sulla privacy | Heartwood Diary",
+                metaDescription: "Informativa sulla privacy di Heartwood Diary.",
+                backLink: "Indietro",
+                eyebrow: "Privacy",
+                title: "Informativa sulla privacy",
+                intro: "Heartwood Diary è pensata come un diario privato e local-first. Questa informativa spiega quali dati l'app può gestire, come vengono usati e quali servizi Apple possono essere coinvolti quando attivi determinate funzioni.",
+                summaryOneTitle: "Nessun account",
+                summaryOneText: "Non devi creare un account Digilaw per usare l'app.",
+                summaryTwoTitle: "Nessun tracciamento",
+                summaryTwoText: "L'app non usa annunci, reti pubblicitarie o analisi di terze parti.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Il diario viene archiviato principalmente sul tuo dispositivo e può sincronizzarsi tramite il tuo iCloud privato se lo attivi.",
+                updatedTitle: "Ultimo aggiornamento",
+                updatedText: "5 luglio 2026. Questa informativa si applica a Heartwood Diary per iPhone e iPad.",
+                storedTitle: "Dati che l'app può archiviare",
+                storedText: "Le note del diario, gli stati d'animo, le foto, le note vocali, le date, i countdown, gli anniversari, i dati meteo, i nomi dei luoghi e i metadati degli insight generati localmente possono essere archiviati nell'app sul tuo dispositivo.",
+                storedItemOne: "I metadati degli insight possono includere lingua, conteggi delle parole, tono emotivo e nomi ricorrenti.",
+                storedItemTwo: "Il contenuto del diario non viene inviato a server gestiti dallo sviluppatore.",
+                storedItemThree: "L'app non richiede un account Digilaw.",
+                icloudTitle: "Sincronizzazione iCloud",
+                icloudText: "Se attivi la sincronizzazione iCloud, il diario viene archiviato nel tuo account iCloud privato tramite CloudKit di Apple per sincronizzarsi tra i tuoi dispositivi. Anche alcune piccole impostazioni dell'app possono sincronizzarsi tramite iCloud.",
+                locationTitle: "Posizione e meteo",
+                locationText: "Se attivi posizione o meteo, l'app usa temporaneamente la tua posizione attuale per chiedere il meteo ad Apple Weather/WeatherKit e un nome di luogo ai servizi di localizzazione Apple. I dati meteo e i nomi dei luoghi possono essere salvati con la nota. Le coordinate GPS grezze non vengono archiviate nel modello del diario.",
+                purchasesTitle: "Acquisti e Premium",
+                purchasesText: "Acquisti e abbonamenti sono gestiti da Apple tramite StoreKit. L'app può leggere e memorizzare localmente lo stato dell'acquisto per sbloccare le funzioni Premium. Digilaw non raccoglie dati di pagamento o carte.",
+                exportsTitle: "Backup ed export",
+                exportsText: "Backup ed export possono contenere gli stessi tipi di dati archiviati dall'app, inclusi testo, foto, audio, meteo, nomi dei luoghi e metadati degli insight. Richiedono una password e vengono cifrati prima di essere salvati o condivisi.",
+                analysisTitle: "Analisi locale e scelte",
+                analysisText: "L'analisi degli insight viene eseguita localmente sul tuo dispositivo. Puoi disattivare l'analisi IA locale e gli insight basati sulle persone nelle impostazioni dell'app. L'app non usa strumenti di analisi, reti pubblicitarie o tracciamento di terze parti per il contenuto del diario.",
+                biometricTitle: "Face ID e Touch ID",
+                biometricText: "Se blocchi l'app con Face ID o Touch ID, viene usata la protezione integrata di iOS. I dati biometrici sono gestiti dal sistema e non vengono forniti all'app o a Digilaw.",
+                retentionTitle: "Eliminazione e conservazione",
+                retentionText: "I dati del diario rimangono finché non elimini le note, elimini gli export o disinstalli l'app. I dati sincronizzati tramite iCloud possono dover essere gestiti anche nelle impostazioni iCloud. Gli export condivisi sono fuori dal controllo dell'app dopo che li salvi o invii altrove.",
+                thirdPartyTitle: "Terze parti",
+                thirdPartyText: "L'app usa servizi Apple per iCloud, WeatherKit, localizzazione, StoreKit e protezione biometrica quando tali funzioni vengono usate. Il trattamento dei dati da parte di Apple è regolato dai termini e dall'informativa sulla privacy di Apple.",
+                contactTitle: "Contatti",
+                contactText: "Domande sulla privacy o sulla gestione dei dati?",
+                footerText: "Digilaw Sverige AB"
+            },
+            "pt-BR": {
+                pageTitle: "Política de Privacidade | Heartwood Diary",
+                metaDescription: "Política de Privacidade do Heartwood Diary.",
+                backLink: "Voltar",
+                eyebrow: "Privacidade",
+                title: "Política de Privacidade",
+                intro: "Heartwood Diary foi criado como um diário privado e local-first. Esta política explica quais dados o app pode processar, como eles são usados e quais serviços da Apple podem participar quando você ativa certos recursos.",
+                summaryOneTitle: "Sem conta",
+                summaryOneText: "Você não precisa criar uma conta Digilaw para usar o app.",
+                summaryTwoTitle: "Sem rastreamento",
+                summaryTwoText: "O app não usa anúncios, redes de anúncios nem análise de terceiros.",
+                summaryThreeTitle: "Local-first",
+                summaryThreeText: "Seu diário fica principalmente no seu dispositivo e pode sincronizar pelo seu iCloud privado se você ativar esse recurso.",
+                updatedTitle: "Última atualização",
+                updatedText: "5 de julho de 2026. Esta política se aplica ao Heartwood Diary para iPhone e iPad.",
+                storedTitle: "Dados que o app pode armazenar",
+                storedText: "Suas anotações do diário, humores, fotos, notas de voz, datas, contagens regressivas, aniversários, dados do clima, nomes de locais e metadados de insights gerados localmente podem ser armazenados no app no seu dispositivo.",
+                storedItemOne: "Metadados de insights podem incluir idioma, contagem de palavras, tom emocional e nomes recorrentes.",
+                storedItemTwo: "O conteúdo do diário não é enviado para servidores operados pelo desenvolvedor.",
+                storedItemThree: "O app não exige uma conta Digilaw.",
+                icloudTitle: "Sincronização com iCloud",
+                icloudText: "Se você ativar a sincronização com iCloud, seu diário será armazenado na sua conta privada do iCloud por meio do CloudKit da Apple para sincronizar entre seus dispositivos. Algumas configurações pequenas do app também podem sincronizar pelo iCloud.",
+                locationTitle: "Localização e clima",
+                locationText: "Se você ativar localização ou clima, o app usa temporariamente sua localização atual para consultar o Apple Weather/WeatherKit sobre o clima e os serviços de localização da Apple sobre um nome de local. Dados do clima e nomes de locais podem ser salvos com a anotação. Coordenadas GPS brutas não são armazenadas no modelo do diário.",
+                purchasesTitle: "Compras e Premium",
+                purchasesText: "Compras e assinaturas são processadas pela Apple por meio do StoreKit. O app pode ler e armazenar localmente o status de compra para liberar recursos Premium. A Digilaw não coleta dados de pagamento ou cartão.",
+                exportsTitle: "Backups e exportações",
+                exportsText: "Backups e exportações podem conter os mesmos tipos de dados que o app armazena, incluindo texto, fotos, áudio, clima, nomes de locais e metadados de insights. Eles exigem senha e são criptografados antes de serem salvos ou compartilhados.",
+                analysisTitle: "Análise local e escolhas",
+                analysisText: "A análise de insights roda localmente no seu dispositivo. Você pode desativar a análise local com IA e os insights baseados em pessoas nas configurações do app. O app não usa ferramentas de análise, redes de anúncios nem rastreamento de terceiros para o conteúdo do diário.",
+                biometricTitle: "Face ID e Touch ID",
+                biometricText: "Se você bloquear o app com Face ID ou Touch ID, a proteção integrada do iOS será usada. Dados biométricos são tratados pelo sistema e não são fornecidos ao app nem à Digilaw.",
+                retentionTitle: "Exclusão e retenção",
+                retentionText: "Os dados do diário permanecem até você apagar anotações, apagar exportações ou desinstalar o app. Dados sincronizados pelo iCloud também podem precisar ser gerenciados nas suas configurações do iCloud. Exportações compartilhadas ficam fora do controle do app depois que você as salva ou envia para outro lugar.",
+                thirdPartyTitle: "Terceiros",
+                thirdPartyText: "O app usa serviços da Apple para iCloud, WeatherKit, localização, StoreKit e proteção biométrica quando esses recursos são usados. O processamento de dados pela Apple é regido pelos termos e pela política de privacidade da Apple.",
+                contactTitle: "Contato",
+                contactText: "Dúvidas sobre privacidade ou tratamento de dados?",
+                footerText: "Digilaw Sverige AB"
+            }
         };
 
-        function setLang(lang) {
+        function storedLanguage() {
+            try {
+                return localStorage.getItem("arsringar-language");
+            } catch {
+                return null;
+            }
+        }
+
+        function rememberLanguage(lang) {
+            const normalized = normalizeLanguage(lang);
+            try {
+                localStorage.setItem("arsringar-language", normalized);
+            } catch {
+                // localStorage can be unavailable in strict privacy contexts.
+            }
+        }
+
+        function normalizeLanguage(value) {
+            if (!value) {
+                return null;
+            }
+            const cleaned = String(value).trim().replace("_", "-");
+            const lower = cleaned.toLowerCase();
+            const aliases = {
+                "pt": "pt-BR",
+                "pt-br": "pt-BR",
+                "pt-brasil": "pt-BR",
+                "pt-brazil": "pt-BR"
+            };
+            if (aliases[lower]) {
+                return aliases[lower];
+            }
+            const exact = supportedLanguages.find((lang) => lang.toLowerCase() === lower);
+            if (exact) {
+                return exact;
+            }
+            const prefix = lower.split("-")[0];
+            return supportedLanguages.find((lang) => lang.toLowerCase() === prefix) || null;
+        }
+
+        function initialLanguage() {
+            const params = new URLSearchParams(window.location.search);
+            const requested = params.get("lang");
+            const stored = storedLanguage();
+            const browser = navigator.language || "sv";
+            return [requested, stored, browser, "sv"].map(normalizeLanguage).find(Boolean) || "sv";
+        }
+
+        function localizedUrl(path, lang) {
+            return `${path}?lang=${encodeURIComponent(lang)}`;
+        }
+
+        function setLanguage(lang, updateUrl = true) {
+            const dictionary = copy[lang] || copy.sv;
             document.documentElement.lang = lang;
-            document.title = titles[lang] || titles['en'];
-        }
-
-        // Initiera rätt fliktitel och rullgardinsvärde vid start baserat på <html lang="...">
-        const currentLang = document.documentElement.lang || 'en';
-        setLang(currentLang);
-        const langSelect = document.getElementById('lang-select');
-        if (langSelect) {
-            langSelect.value = currentLang;
-        }
-
-        // Bygg ihop e-postadressen dynamiskt för att skydda mot spam-bottar
-        document.addEventListener("DOMContentLoaded", function() {
-            document.querySelectorAll('.spam-safe').forEach(function(el) {
-                const name = el.getAttribute('data-n');
-                const domain = el.getAttribute('data-d');
-                if (name && domain) {
-                    const email = name + '@' + domain;
-                    el.href = 'mailto:' + email;
-                    el.textContent = email; // Byter ut platshållartexten (t.ex. "e-post") mot den riktiga adressen
+            document.title = dictionary.pageTitle;
+            const metaDescription = document.querySelector('meta[name="description"]');
+            if (metaDescription) {
+                metaDescription.setAttribute("content", dictionary.metaDescription);
+            }
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                const key = element.getAttribute("data-i18n");
+                if (dictionary[key]) {
+                    element.textContent = dictionary[key];
                 }
             });
+            document.querySelectorAll("[data-lang]").forEach((button) => {
+                const active = button.getAttribute("data-lang") === lang;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            const backLink = document.getElementById("back-link");
+            if (backLink) {
+                backLink.href = localizedUrl("index.html", lang);
+            }
+            rememberLanguage(lang);
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set("lang", lang);
+                window.history.replaceState({}, "", url);
+            }
+        }
+
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+            button.addEventListener("click", () => setLanguage(button.getAttribute("data-lang")));
         });
+
+        function decodeEmailPart(value) {
+            return atob(value).replace(/\s/g, "");
+        }
+
+        function hydrateEmailLinks() {
+            document.querySelectorAll(".spam-safe").forEach((element) => {
+                const user = element.getAttribute("data-u");
+                const host = element.getAttribute("data-h");
+                if (user && host) {
+                    const email = `${decodeEmailPart(user)}@${decodeEmailPart(host)}`;
+                    element.href = `mailto:${email}`;
+                    element.textContent = email;
+                }
+            });
+        }
+
+        hydrateEmailLinks();
+
+        const initialLang = initialLanguage();
+        const requestedLang = new URLSearchParams(window.location.search).get("lang");
+        setLanguage(initialLang, requestedLang !== initialLang);
     </script>
 </body>
 </html>

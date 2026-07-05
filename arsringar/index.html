@@ -1,699 +1,1008 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Årsringar / Heartwood Diary - En flerårsdagbok för dina minnen.">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+    <meta name="description" content="Årsringar / Heartwood Diary är en privat, flerårig dagbok för dagens tankar och livets mönster.">
+    <meta property="og:title" content="Årsringar | Heartwood Diary">
+    <meta property="og:description" content="En privat flerårsdagbok för dagens tankar, bilder, röstanteckningar och stillsamma insikter över tid.">
+    <meta property="og:image" content="AppIcon.png">
     <title>Årsringar | Heartwood Diary</title>
-    
-    <!-- Google Fonts för en elegant bok- och dagbokskänsla -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons för premium ikoner -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <style>
         :root {
-            /* Ljust Tema (Inspirerat av papper, natur och trä) */
-            --bg-color: #F8F7F4;
-            --text-main: #2A362D;
-            --text-muted: #647368;
-            --accent-green: #4A7A57;
-            --accent-light: #E1E8E3;
-            --card-bg: rgba(255, 255, 255, 0.6);
-            --card-border: rgba(255, 255, 255, 0.8);
-            --glass-shadow: 0 16px 40px rgba(42, 54, 45, 0.06);
-            --blob-1: #E1E8E3;
-            --blob-2: #F1F3E9;
+            color-scheme: light dark;
+            --paper: #f4efe7;
+            --paper-deep: #ebe1d3;
+            --ink: #201c19;
+            --muted: #655d56;
+            --line: rgba(32, 28, 25, 0.14);
+            --surface: rgba(255, 252, 247, 0.78);
+            --surface-solid: #fffaf3;
+            --sage: #526f5a;
+            --sage-soft: #dfe8de;
+            --clay: #9d5c3d;
+            --blue: #405f72;
+            --plum: #6d5366;
+            --shadow: 0 24px 80px rgba(64, 48, 36, 0.16);
+            --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                /* Mörkt Tema (Inspirerat av natt och dark mode) */
-                --bg-color: #121412;
-                --text-main: #E8EBE9;
-                --text-muted: #9BA59E;
-                --accent-green: #6C9A74;
-                --accent-light: #1E2B22;
-                --card-bg: rgba(30, 40, 33, 0.4);
-                --card-border: rgba(108, 154, 116, 0.15);
-                --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-                --blob-1: #1E2B22;
-                --blob-2: #161D18;
+                --paper: #171513;
+                --paper-deep: #211d19;
+                --ink: #f5efe6;
+                --muted: #c1b7aa;
+                --line: rgba(245, 239, 230, 0.16);
+                --surface: rgba(35, 31, 27, 0.78);
+                --surface-solid: #211d19;
+                --sage: #9fb99e;
+                --sage-soft: #2a352b;
+                --clay: #d19673;
+                --blue: #91b3c6;
+                --plum: #c5a6bd;
+                --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
             }
         }
 
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            margin: 0;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 360px),
+                var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            transition: background-color 0.4s ease;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Abstrakta bakgrundsformer för dynamik */
-        .ambient-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.8;
-            animation: drift 20s infinite alternate ease-in-out;
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(32, 28, 25, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(32, 28, 25, 0.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: linear-gradient(180deg, black, transparent 80%);
         }
 
-        .blob-1 {
-            top: -10vw;
-            left: -10vw;
-            width: 50vw;
-            height: 50vw;
-            background: var(--blob-1);
+        a {
+            color: inherit;
         }
 
-        .blob-2 {
-            bottom: 20%;
-            right: -10vw;
-            width: 40vw;
-            height: 40vw;
-            background: var(--blob-2);
-            animation-delay: -5s;
+        .site-shell {
+            position: relative;
+            overflow: hidden;
         }
 
-        @keyframes drift {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(10%, 5%) scale(1.1); }
-        }
-
-        /* Header & Språkväljare */
-        header {
-            padding: 24px 5%;
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
             display: flex;
-            justify-content: flex-end;
             align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px max(22px, env(safe-area-inset-left)) 14px max(22px, env(safe-area-inset-right));
+            background: color-mix(in srgb, var(--paper) 82%, transparent);
+            border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
         }
 
-        .lang-switcher {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--card-border);
-            border-radius: 30px;
-            padding: 4px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-        }
-
-        .lang-switcher button {
-            background: transparent;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .lang-switcher button.active {
-            background: var(--text-main);
-            color: var(--bg-color);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        /* Hero Sektion */
-        main {
-            flex: 1;
-            width: 100%;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 6vh 20px 10vh;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .app-icon-container {
-            position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 40px;
-        }
-
-        .app-icon {
-            width: 100%;
-            height: 100%;
-            border-radius: 32px;
-            box-shadow: var(--glass-shadow);
-            position: relative;
-            z-index: 2;
-            object-fit: cover;
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        .app-icon-shadow {
-            position: absolute;
-            top: 15px;
-            left: 5%;
-            width: 90%;
-            height: 90%;
-            background: var(--accent-green);
-            filter: blur(25px);
-            opacity: 0.3;
-            z-index: 1;
-        }
-
-        .app-icon-container:hover .app-icon {
-            transform: translateY(-8px) scale(1.02);
-        }
-
-        h1 {
-            font-family: 'Lora', serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 500;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-            color: var(--text-main);
-        }
-
-        .tagline {
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            color: var(--text-muted);
-            font-weight: 300;
-            line-height: 1.5;
-            max-width: 600px;
-            margin: 0 auto 50px;
-        }
-
-        /* Stiliserad App Store Knapp */
-        .app-store-btn {
+        .brand-link {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            background-color: var(--text-main);
-            color: var(--bg-color);
-            padding: 12px 24px;
-            border-radius: 14px;
+            gap: 10px;
+            min-width: 0;
+            color: var(--ink);
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
 
-        .app-store-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        .brand-link img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            box-shadow: 0 8px 22px rgba(32, 28, 25, 0.16);
         }
 
-        .app-store-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
+        .brand-text {
+            display: grid;
+            line-height: 1.1;
         }
 
-        .app-store-text {
-            text-align: left;
-        }
-
-        .app-store-text span {
-            display: block;
-            font-size: 0.7rem;
-            line-height: 1;
-            margin-bottom: 2px;
-            opacity: 0.9;
-        }
-
-        .app-store-text strong {
-            display: block;
-            font-size: 1.1rem;
-            line-height: 1;
+        .brand-text strong {
+            font-family: var(--serif);
+            font-size: 1.02rem;
             font-weight: 600;
         }
 
-        /* Funktioner (Grid) */
-        .features-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 80px;
+        .brand-text span {
+            color: var(--muted);
+            font-size: 0.72rem;
         }
 
-        .features-grid {
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+        }
+
+        .lang-switcher button {
+            width: 38px;
+            height: 30px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font: 700 0.72rem/1 var(--sans);
+        }
+
+        .lang-switcher button:hover,
+        .lang-switcher button:focus-visible {
+            color: var(--ink);
+            outline: none;
+        }
+
+        .lang-switcher button.active {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .lang-switcher button[data-lang="pt-BR"] {
+            width: 54px;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 88svh;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+            place-items: center;
+            padding: 104px 24px 74px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            opacity: 0.16;
+            filter: saturate(0.86) contrast(0.92);
+        }
+
+        .hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, color-mix(in srgb, var(--paper) 86%, transparent), color-mix(in srgb, var(--paper) 70%, transparent) 48%, var(--paper) 100%),
+                linear-gradient(90deg, var(--paper), transparent 38%, transparent 62%, var(--paper));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: min(920px, 100%);
+            text-align: center;
+        }
+
+        .icon-mark {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 34px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            margin: 0 0 18px;
+            color: var(--sage);
+            font-size: 0.77rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 4.4rem;
+            line-height: 0.98;
+            font-weight: 560;
+        }
+
+        .tagline {
+            max-width: 690px;
+            margin: 26px auto 0;
+            color: var(--muted);
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .launch-status,
+        .text-link {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            font-weight: 760;
+            text-decoration: none;
+        }
+
+        .launch-status {
+            gap: 10px;
+            padding: 0 18px;
+            border: 1px solid var(--line);
+            background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
+            color: var(--ink);
+        }
+
+        .launch-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sage);
+            box-shadow: 0 0 0 5px color-mix(in srgb, var(--sage) 16%, transparent);
+        }
+
+        .text-link {
+            padding: 0 4px;
+            color: var(--sage);
+        }
+
+        .text-link:hover,
+        .text-link:focus-visible {
+            color: var(--ink);
+            outline: none;
+        }
+
+        .section {
+            padding: 80px 24px;
+        }
+
+        .section-inner {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+        }
+
+        .section-kicker {
+            margin: 0 0 12px;
+            color: var(--clay);
+            font-size: 0.76rem;
+            font-weight: 820;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            max-width: 780px;
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 2.65rem;
+            line-height: 1.1;
+            font-weight: 560;
+        }
+
+        .section-lede {
+            max-width: 720px;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(300px, 0.58fr);
+            gap: 54px;
+            align-items: center;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 34px;
         }
 
         .feature-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: var(--glass-shadow);
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            text-align: left;
+            min-height: 194px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
         }
 
-        /* Subtil ljusreflektion över korten vid hover */
         .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-green);
-            box-shadow: 0 24px 48px rgba(42, 54, 45, 0.1);
-        }
-
-        .feature-card:hover::before {
-            opacity: 1;
-        }
-
-        .icon-container {
-            width: 52px;
-            height: 52px;
-            background: var(--accent-light);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            color: var(--accent-green);
+            content: "";
+            display: block;
+            width: 34px;
+            height: 3px;
+            margin-bottom: 18px;
+            border-radius: 999px;
+            background: var(--accent, var(--sage));
         }
 
         .feature-card h3 {
-            font-family: 'Lora', serif;
-            font-size: 1.4rem;
-            color: var(--text-main);
-            margin-bottom: 12px;
-            font-weight: 500;
+            margin: 0 0 9px;
+            font-family: var(--serif);
+            font-size: 1.27rem;
+            line-height: 1.25;
+            font-weight: 620;
         }
 
         .feature-card p {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
         }
 
-        /* Footer */
-        footer {
-            padding: 40px 20px;
-            text-align: center;
-            border-top: 1px solid var(--card-border);
+        .feature-card:nth-child(2) { --accent: var(--blue); }
+        .feature-card:nth-child(3) { --accent: var(--clay); }
+        .feature-card:nth-child(4) { --accent: var(--plum); }
+
+        .phone-stage {
+            justify-self: center;
+            width: min(340px, 100%);
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 42px;
+            background: color-mix(in srgb, var(--ink) 92%, #000 8%);
+            box-shadow: var(--shadow);
         }
-        
+
+        .phone-stage img {
+            display: block;
+            width: 100%;
+            border-radius: 31px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .privacy-band {
+            background:
+                linear-gradient(180deg, color-mix(in srgb, var(--sage-soft) 74%, transparent), transparent 100%),
+                var(--paper-deep);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.52fr);
+            gap: 42px;
+            align-items: start;
+        }
+
+        .privacy-points {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .privacy-points li {
+            padding: 18px 20px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+            color: var(--muted);
+        }
+
+        .privacy-points strong {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--ink);
+        }
+
+        footer {
+            padding: 36px 24px;
+        }
+
+        .footer-inner {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
         .footer-links {
             display: flex;
-            justify-content: center;
-            gap: 30px;
             flex-wrap: wrap;
+            gap: 18px;
         }
 
-        .footer-link {
-            color: var(--text-muted);
+        .footer-support {
+            color: var(--muted);
+        }
+
+        .footer-links a {
+            color: var(--muted);
             text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-            position: relative;
-            padding-bottom: 2px;
         }
 
-        .footer-link::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--text-main);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.3s ease;
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
+            color: var(--ink);
+            outline: none;
         }
 
-        .footer-link:hover {
-            color: var(--text-main);
+        @media (max-width: 900px) {
+            .experience-grid,
+            .privacy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phone-stage {
+                width: min(300px, 82vw);
+            }
         }
 
-        .footer-link:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
+        @media (max-width: 680px) {
+            .topbar {
+                align-items: flex-start;
+                padding-top: 14px;
+            }
+
+            .brand-text span {
+                display: none;
+            }
+
+            .brand-text strong {
+                display: none;
+            }
+
+            .lang-switcher {
+                flex-wrap: nowrap;
+                justify-content: flex-end;
+                border-radius: 999px;
+                gap: 2px;
+            }
+
+            .lang-switcher button {
+                width: 31px;
+                height: 28px;
+                font-size: 0.68rem;
+            }
+
+            .lang-switcher button[data-lang="pt-BR"] {
+                width: 48px;
+            }
+
+            .hero {
+                min-height: 90svh;
+                padding: 118px 20px 54px;
+            }
+
+            .icon-mark {
+                width: 86px;
+                height: 86px;
+                border-radius: 20px;
+                margin-bottom: 26px;
+            }
+
+            h1 {
+                font-size: 2.72rem;
+                line-height: 1.02;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 62px 20px;
+            }
+
+            .section-title {
+                font-size: 2.05rem;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
 
-        /* Logik för Språkväxling via CSS */
-        .lang-sv, .lang-en, .lang-es, .lang-fr, .lang-it, .lang-pt { display: none; }
-        
-        html[lang="sv"] .lang-sv,
-        html[lang="en"] .lang-en,
-        html[lang="es"] .lang-es,
-        html[lang="fr"] .lang-fr,
-        html[lang="it"] .lang-it,
-        html[lang="pt"] .lang-pt { display: block; }
-        
-        /* Överskrid block för inline-element */
-        html[lang="sv"] span.lang-sv, 
-        html[lang="en"] span.lang-en,
-        html[lang="es"] span.lang-es,
-        html[lang="fr"] span.lang-fr,
-        html[lang="it"] span.lang-it,
-        html[lang="pt"] span.lang-pt { display: inline; }
-
-        /* Animationer vid sidladdning */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUpAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-
-        @keyframes fadeUpAnim {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            .features-grid { grid-template-columns: 1fr; }
-            .hero { padding: 4vh 20px 6vh; }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
         }
     </style>
 </head>
-<body lang="sv">
+<body>
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand-link" href="index.html" aria-label="Årsringar">
+                <img src="AppIcon.png" alt="">
+                <span class="brand-text">
+                    <strong data-i18n="navBrand">Årsringar</strong>
+                    <span data-i18n="navSub">Heartwood Diary</span>
+                </span>
+            </a>
+            <nav class="lang-switcher" aria-label="Language">
+                <button type="button" data-lang="sv">SV</button>
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="es">ES</button>
+                <button type="button" data-lang="fr">FR</button>
+                <button type="button" data-lang="it">IT</button>
+                <button type="button" data-lang="pt-BR">PT-BR</button>
+            </nav>
+        </header>
 
-    <!-- Ambient Bakgrundsformer -->
-    <div class="ambient-blob blob-1"></div>
-    <div class="ambient-blob blob-2"></div>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-media" aria-hidden="true">
+                    <img id="preview-backdrop" src="screens/iphone-today-sv.png" alt="">
+                </div>
+                <div class="hero-content">
+                    <img src="AppIcon.png" alt="" class="icon-mark">
+                    <p class="eyebrow" data-i18n="eyebrow">Privat flerårsdagbok</p>
+                    <h1 id="hero-title" data-i18n="heroTitle">Årsringar</h1>
+                    <p class="tagline" data-i18n="tagline">Dagens tankar. Livets mönster. En stillsam plats för att skriva, återvända och se hur tiden formar minnena.</p>
+                    <div class="hero-actions">
+                        <span class="launch-status" data-i18n="launchStatus">Lansering för iPhone och iPad förbereds</span>
+                        <a class="text-link" href="#experience" data-i18n="exploreLink">Se appen</a>
+                    </div>
+                </div>
+            </section>
 
-    <header class="fade-up">
-        <div class="lang-switcher">
-            <button id="btn-sv" class="active" onclick="setLang('sv')">SV</button>
-            <button id="btn-en" onclick="setLang('en')">EN</button>
-            <button id="btn-es" onclick="setLang('es')">ES</button>
-            <button id="btn-fr" onclick="setLang('fr')">FR</button>
-            <button id="btn-it" onclick="setLang('it')">IT</button>
-            <button id="btn-pt" onclick="setLang('pt')">PT</button>
-        </div>
-    </header>
+            <section class="section" id="experience">
+                <div class="section-inner experience-grid">
+                    <div>
+                        <p class="section-kicker" data-i18n="experienceKicker">Skrivande först</p>
+                        <h2 class="section-title" data-i18n="experienceTitle">Bygg en dagbok som får djup, inte bara längd.</h2>
+                        <p class="section-lede" data-i18n="experienceLede">Årsringar är gjord för korta dagliga anteckningar, bilder, röstminnen och återblickar samma datum år efter år. Den ska kännas mindre som ett flöde och mer som en bok du återvänder till.</p>
+                        <div class="feature-list">
+                            <article class="feature-card">
+                                <h3 data-i18n="featureTodayTitle">Fokus på idag</h3>
+                                <p data-i18n="featureTodayText">Skriv några rader nu och möt tidigare år på samma datum när dagboken växer.</p>
+                            </article>
+                            <article class="feature-card">
+                                <h3 data-i18n="featureMediaTitle">Rika minnen</h3>
+                                <p data-i18n="featureMediaText">Lägg till bilder och röstanteckningar när orden inte räcker hela vägen.</p>
+                            </article>
+                            <article class="feature-card">
+                                <h3 data-i18n="featureContextTitle">Väder och plats</h3>
+                                <p data-i18n="featureContextText">Spara sammanhanget runt dagen med väder och platsnamn när du själv väljer det.</p>
+                            </article>
+                            <article class="feature-card">
+                                <h3 data-i18n="featureInsightsTitle">Insikter över tid</h3>
+                                <p data-i18n="featureInsightsText">Lokala analyser hjälper dig se skrivmönster och återkommande teman utan annonser eller spårning.</p>
+                            </article>
+                        </div>
+                    </div>
+                    <figure class="phone-stage" aria-label="Heartwood Diary app preview">
+                        <img id="preview-phone" src="screens/iphone-today-sv.png" alt="Förhandsvisning av Årsringar">
+                    </figure>
+                </div>
+            </section>
 
-    <main>
-        <div class="hero fade-up delay-1">
-            <div class="app-icon-container">
-                <div class="app-icon-shadow"></div>
-                <!-- Byt ut src mot vad du döper bildfilen till -->
-                <img src="AppIcon.png" alt="App Icon" class="app-icon" onerror="this.src='https://via.placeholder.com/160/4A7A57/FFFFFF?text=Ikon'">
+            <section class="section privacy-band">
+                <div class="section-inner privacy-grid">
+                    <div>
+                        <p class="section-kicker" data-i18n="privacyKicker">Local-first</p>
+                        <h2 class="section-title" data-i18n="privacyTitle">Tydligt om integritet, utan finstilta överraskningar.</h2>
+                        <p class="section-lede" data-i18n="privacyLede">Appen kräver inget konto, använder inga annonsnätverk och skickar inte dagboksinnehåll till utvecklarstyrda servrar. iCloud, Apple Weather, platstjänster och köp via Apple används bara när respektive funktion är aktiv.</p>
+                    </div>
+                    <ul class="privacy-points">
+                        <li>
+                            <strong data-i18n="privacyPointOneTitle">Ingen spårning</strong>
+                            <span data-i18n="privacyPointOneText">Inga annonser, ingen tredjepartsanalys och inget konto hos Digilaw krävs.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="privacyPointTwoTitle">iCloud på dina villkor</strong>
+                            <span data-i18n="privacyPointTwoText">Synk kan använda ditt privata iCloud-konto om du slår på det.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="privacyPointThreeTitle">Exporter med lösenord</strong>
+                            <span data-i18n="privacyPointThreeText">Säkerhetskopior och exporter kräver lösenord och krypteras innan de sparas eller delas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <span data-i18n="footerCompany">Digilaw Sverige AB</span>
+                <div class="footer-links">
+                    <a id="privacy-link" href="privacy.html" data-i18n="privacyLink">Integritetspolicy</a>
+                    <span class="footer-support" data-i18n="supportLabel">Support</span>
+                    <a class="spam-safe" href="#" data-u="aW5mbw" data-h="ZGlnaWxhdy5zZQ">E-post</a>
+                </div>
             </div>
-            
-            <h1>
-                <span class="lang-sv">Årsringar</span>
-                <span class="lang-en">Heartwood Diary</span>
-                <span class="lang-es">Anillos del tiempo</span>
-                <span class="lang-fr">Bois de Cœur</span>
-                <span class="lang-it">Anelli del tempo</span>
-                <span class="lang-pt">Anéis do Tempo</span>
-            </h1>
-            
-            <p class="tagline">
-                <span class="lang-sv">Dagens tankar. Livets mönster. En flerårsdagbok som fångar hur ditt liv utvecklas över tid.</span>
-                <span class="lang-en">Today's thoughts. Life's patterns. A multi-year diary that captures how your life unfolds over time.</span>
-                <span class="lang-es">Los pensamientos de hoy. Los patrones de la vida. Un diario de varios años que captura cómo se desarrolla tu vida con el tiempo.</span>
-                <span class="lang-fr">Les pensées d'aujourd'hui. Les schémas de la vie. Un journal de plusieurs années qui capture le déroulement de votre vie au fil du temps.</span>
-                <span class="lang-it">I pensieri di oggi. I modelli della vita. Un diario pluriennale che cattura come si svolge la tua vita nel tempo.</span>
-                <span class="lang-pt">Os pensamentos de hoje. Os padrões da vida. Um diário de vários anos que captura como a sua vida se desenrola ao longo do tempo.</span>
-            </p>
-
-            <a href="#" class="app-store-btn">
-                <svg viewBox="0 0 384 512">
-                    <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-                </svg>
-                <div class="app-store-text">
-                    <span class="lang-sv">Hämta i</span>
-                    <span class="lang-en">Download on the</span>
-                    <span class="lang-es">Consíguelo en el</span>
-                    <span class="lang-fr">Télécharger dans l'</span>
-                    <span class="lang-it">Scarica su</span>
-                    <span class="lang-pt">Baixar na</span>
-                    <strong>App Store</strong>
-                </div>
-            </a>
-        </div>
-
-        <div class="features-wrapper">
-            <div class="features-grid">
-                
-                <div class="feature-card fade-up delay-2">
-                    <div class="icon-container">
-                        <i data-lucide="calendar-heart"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Fokus på idag</span>
-                        <span class="lang-en">Centered on Today</span>
-                        <span class="lang-es">Centrado en hoy</span>
-                        <span class="lang-fr">Centré sur aujourd'hui</span>
-                        <span class="lang-it">Incentrato su oggi</span>
-                        <span class="lang-pt">Focado no hoje</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">En klassisk flerårsdagbok i ett vackert modernt format. Skriv några rader dagligen och se dina personliga mönster träda fram över ett, två eller fem år.</span>
-                        <span class="lang-en">A classic multi-year diary in a beautiful modern format. Write a few lines daily and watch your personal patterns emerge over one, two, or five years.</span>
-                        <span class="lang-es">Un clásico diario de varios años en un hermoso formato moderno. Escribe unas líneas cada día y observa cómo emergen tus patrones personales durante uno, dos o cinco años.</span>
-                        <span class="lang-fr">Un journal classique sur plusieurs années dans un beau format moderne. Écrivez quelques lignes chaque jour et regardez vos schémas personnels se dessiner sur un, deux ou cinq ans.</span>
-                        <span class="lang-it">Un classico diario pluriennale in un bellissimo formato moderno. Scrivi poche righe ogni giorno e guarda i tuoi modelli personali emergere nel corso di uno, due o cinque anni.</span>
-                        <span class="lang-pt">Um diário clássico de vários anos num belo formato moderno. Escreva algumas linhas diariamente e veja os seus padrões pessoais emergirem ao longo de um, dois ou cinco anos.</span>
-                    </p>
-                </div>
-
-                <div class="feature-card fade-up delay-2">
-                    <div class="icon-container">
-                        <i data-lucide="image"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Rika minnen</span>
-                        <span class="lang-en">Rich Media Entries</span>
-                        <span class="lang-es">Entradas multimedia</span>
-                        <span class="lang-fr">Entrées multimédias</span>
-                        <span class="lang-it">Note multimediali</span>
-                        <span class="lang-pt">Anotações com multimídia</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">Säg mer än bara ord. Spara foton och röstinspelningar i dina dagliga inlägg för att fånga hela känslan av dina minnen.</span>
-                        <span class="lang-en">Go beyond words. Save photos and voice recordings to your daily entries to capture the full essence of your memories.</span>
-                        <span class="lang-es">Ve más allá de las palabras. Guarda fotos y notas de voz en tus entradas diarias para capturar la esencia completa de tus recuerdos.</span>
-                        <span class="lang-fr">Allez au-delà des mots. Enregistrez des photos et des notes vocales dans vos entrées quotidiennes pour capturer toute l'essence de vos souvenirs.</span>
-                        <span class="lang-it">Vai oltre le parole. Salva foto e registrazioni vocali nelle tue note quotidiane per catturare la vera essenza dei tuoi ricordi.</span>
-                        <span class="lang-pt">Vá além das palavras. Guarde fotos e gravações de voz nas suas anotações diárias para capturar a essência dos seus momentos.</span>
-                    </p>
-                </div>
-
-                <div class="feature-card fade-up delay-2">
-                    <div class="icon-container">
-                        <i data-lucide="cloud-sun"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Kontext & väder</span>
-                        <span class="lang-en">Context & Weather</span>
-                        <span class="lang-es">Contexto y clima</span>
-                        <span class="lang-fr">Contexte et météo</span>
-                        <span class="lang-it">Contesto e meteo</span>
-                        <span class="lang-pt">Contexto e clima</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">Minnen är knutna till vår omgivning. Appen hämtar automatiskt det lokala vädret och hjälper dig minnas exakt känslan av en krispig höstmorgon eller varm sommarkväll.</span>
-                        <span class="lang-en">Memories are tied to our surroundings. The app automatically fetches the local weather, helping you recall the exact feeling of a crisp autumn morning or a warm summer evening.</span>
-                        <span class="lang-es">Los recuerdos están ligados a nuestro entorno. La app obtiene automáticamente el clima local, ayudándote a recordar la sensación exacta de una mañana fresca de otoño o una cálida tarde de verano.</span>
-                        <span class="lang-fr">Les souvenirs sont liés à notre environnement. L'application récupère automatiquement la météo locale, vous aidant à vous souvenir de la sensation exacte d'un matin d'automne frais ou d'une chaude soirée d'été.</span>
-                        <span class="lang-it">I ricordi sono legati al nostro ambiente. L'app recupera automaticamente il meteo locale, aiutandoti a ricordare l'esatta sensazione di una fresca mattina autunnale o di una calda serata estiva.</span>
-                        <span class="lang-pt">As memórias estão ligadas ao nosso ambiente. O app obtém automaticamente o clima local, ajudando você a lembrar exatamente a sensação de uma manhã de outono ou uma noite quente de verão.</span>
-                    </p>
-                </div>
-
-                <div class="feature-card fade-up delay-3">
-                    <div class="icon-container">
-                        <i data-lucide="bar-chart-2"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Insikter över tid</span>
-                        <span class="lang-en">Insights Over Time</span>
-                        <span class="lang-es">Perspectivas con el tiempo</span>
-                        <span class="lang-fr">Aperçus au fil du temps</span>
-                        <span class="lang-it">Insight nel tempo</span>
-                        <span class="lang-pt">Insights ao longo do tempo</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">Få en vacker, omfattande överblick över ditt skrivande och dina vanor i takt med att din dagbok växer och du utvecklas år för år.</span>
-                        <span class="lang-en">Gain a beautiful, comprehensive overview of your writing and habits as your diary grows year by year.</span>
-                        <span class="lang-es">Obtén una hermosa y completa visión general de tus escritos y hábitos a medida que tu diario crece año tras año.</span>
-                        <span class="lang-fr">Obtenez un bel aperçu complet de votre écriture et de vos habitudes à mesure que votre journal s'enrichit d'année en année.</span>
-                        <span class="lang-it">Ottieni una bellissima panoramica completa della tua scrittura e delle tue abitudini mentre il tuo diario cresce anno dopo anno.</span>
-                        <span class="lang-pt">Tenha uma visão abrangente e bonita da sua escrita e dos seus hábitos à medida que o seu diário cresce a cada ano.</span>
-                    </p>
-                </div>
-
-                <div class="feature-card fade-up delay-3">
-                    <div class="icon-container">
-                        <i data-lucide="shield-check"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Privat & säkert</span>
-                        <span class="lang-en">Private by Design</span>
-                        <span class="lang-es">Privacidad por diseño</span>
-                        <span class="lang-fr">Conception privée</span>
-                        <span class="lang-it">Privacy by design</span>
-                        <span class="lang-pt">Privado por design</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">Din dagbok är din egen. Data sparas enbart lokalt, kan synkas säkert via iCloud och låsas med Face ID. Inga annonser, ingen spårning.</span>
-                        <span class="lang-en">Your diary is yours alone. Data is stored strictly locally, can safely sync via iCloud, and lock with Face ID or Touch ID. No ads, no tracking.</span>
-                        <span class="lang-es">Tu diario es solo tuyo. Los datos se guardan estrictamente de forma local, pueden sincronizarse de forma segura a través de iCloud y bloquearse con Face ID o Touch ID. Sin anuncios, sin rastreo.</span>
-                        <span class="lang-fr">Votre journal n'appartient qu'à vous. Les données sont stockées localement, peuvent être synchronisées en toute sécurité via iCloud et verrouillées avec Face ID ou Touch ID. Pas de publicités, pas de suivi.</span>
-                        <span class="lang-it">Il tuo diario è solo tuo. I dati vengono salvati esclusivamente in locale, possono essere sincronizzati in modo sicuro tramite iCloud e protetti con Face ID o Touch ID. Nessuna pubblicità, nessun tracciamento.</span>
-                        <span class="lang-pt">O seu diário é só seu. Os dados são guardados estritamente localmente, podem sincronizar de forma segura pelo iCloud e ser bloqueados com Face ID ou Touch ID. Sem anúncios, sem rastreamento.</span>
-                    </p>
-                </div>
-
-                <div class="feature-card fade-up delay-3">
-                    <div class="icon-container">
-                        <i data-lucide="book-open"></i>
-                    </div>
-                    <h3>
-                        <span class="lang-sv">Skriv ut din berättelse</span>
-                        <span class="lang-en">Print Your Story</span>
-                        <span class="lang-es">Imprime tu historia</span>
-                        <span class="lang-fr">Imprimez votre histoire</span>
-                        <span class="lang-it">Stampa la tua storia</span>
-                        <span class="lang-pt">Imprima a sua história</span>
-                    </h3>
-                    <p>
-                        <span class="lang-sv">Förvandla dina digitala minnen till en fysisk bok. Med Premium kan du enkelt exportera och skriva ut din flerårsdagbok att spara för framtiden.</span>
-                        <span class="lang-en">Turn your digital memories into a tangible keepsake. With Premium, you can easily export and print your multi-year diary.</span>
-                        <span class="lang-es">Convierte tus recuerdos digitales en un recuerdo tangible. Con Premium, puedes exportar e imprimir fácilmente tu diario de varios años.</span>
-                        <span class="lang-fr">Transformez vos souvenirs numériques en un souvenir tangible. Avec Premium, vous pouvez facilement exporter et imprimer votre journal de plusieurs années.</span>
-                        <span class="lang-it">Trasforma i tuoi ricordi digitali in un ricordo tangibile. Con Premium, puoi esportare e stampare facilmente il tuo diario pluriennale.</span>
-                        <span class="lang-pt">Transforme as suas memórias digitais numa recordação tangível. Com o Premium, pode exportar e imprimir facilmente o seu diário de vários anos.</span>
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </main>
-
-    <footer class="fade-up delay-3">
-        <div class="footer-links">
-            <a href="privacy.html" class="footer-link">
-                <span class="lang-sv">Integritetspolicy</span>
-                <span class="lang-en">Privacy Policy</span>
-                <span class="lang-es">Política de privacidad</span>
-                <span class="lang-fr">Politique de confidentialité</span>
-                <span class="lang-it">Informativa sulla privacy</span>
-                <span class="lang-pt">Política de Privacidade</span>
-            </a>
-            
-            <a href="#" class="footer-link spam-safe" data-n="info" data-d="digilaw.se">
-                <span class="lang-sv">Support: </span>
-                <span class="lang-en">Support: </span>
-                <span class="lang-es">Soporte: </span>
-                <span class="lang-fr">Assistance: </span>
-                <span class="lang-it">Supporto: </span>
-                <span class="lang-pt">Suporte: </span>
-                <span class="email-text">e-post</span>
-            </a>
-        </div>
-    </footer>
+        </footer>
+    </div>
 
     <script>
-        // Initiera ikoner
-        lucide.createIcons();
+        const supportedLanguages = ["sv", "en", "es", "fr", "it", "pt-BR"];
+        const screenshots = {
+            sv: "screens/iphone-today-sv.png",
+            en: "screens/iphone-today-en.png",
+            es: "screens/iphone-today-es.png",
+            fr: "screens/iphone-today-fr.png",
+            it: "screens/iphone-today-it.png",
+            "pt-BR": "screens/iphone-today-pt-br.png"
+        };
+        const copy = {
+            sv: {
+                title: "Årsringar | Heartwood Diary",
+                description: "Årsringar / Heartwood Diary är en privat, flerårig dagbok för dagens tankar och livets mönster.",
+                previewAlt: "Förhandsvisning av Årsringar",
+                navBrand: "Årsringar",
+                navSub: "Heartwood Diary",
+                eyebrow: "Privat flerårsdagbok",
+                heroTitle: "Årsringar",
+                tagline: "Dagens tankar. Livets mönster. En stillsam plats för att skriva, återvända och se hur tiden formar minnena.",
+                launchStatus: "Lansering för iPhone och iPad förbereds",
+                exploreLink: "Se appen",
+                experienceKicker: "Skrivande först",
+                experienceTitle: "Bygg en dagbok som får djup, inte bara längd.",
+                experienceLede: "Årsringar är gjord för korta dagliga anteckningar, bilder, röstminnen och återblickar samma datum år efter år. Den ska kännas mindre som ett flöde och mer som en bok du återvänder till.",
+                featureTodayTitle: "Fokus på idag",
+                featureTodayText: "Skriv några rader nu och möt tidigare år på samma datum när dagboken växer.",
+                featureMediaTitle: "Rika minnen",
+                featureMediaText: "Lägg till bilder och röstanteckningar när orden inte räcker hela vägen.",
+                featureContextTitle: "Väder och plats",
+                featureContextText: "Spara sammanhanget runt dagen med väder och platsnamn när du själv väljer det.",
+                featureInsightsTitle: "Insikter över tid",
+                featureInsightsText: "Lokala analyser hjälper dig se skrivmönster och återkommande teman utan annonser eller spårning.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Tydligt om integritet, utan finstilta överraskningar.",
+                privacyLede: "Appen kräver inget konto, använder inga annonsnätverk och skickar inte dagboksinnehåll till utvecklarstyrda servrar. iCloud, Apple Weather, platstjänster och köp via Apple används bara när respektive funktion är aktiv.",
+                privacyPointOneTitle: "Ingen spårning",
+                privacyPointOneText: "Inga annonser, ingen tredjepartsanalys och inget konto hos Digilaw krävs.",
+                privacyPointTwoTitle: "iCloud på dina villkor",
+                privacyPointTwoText: "Synk kan använda ditt privata iCloud-konto om du slår på det.",
+                privacyPointThreeTitle: "Exporter med lösenord",
+                privacyPointThreeText: "Säkerhetskopior och exporter kräver lösenord och krypteras innan de sparas eller delas.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Integritetspolicy",
+                supportLabel: "Support"
+            },
+            en: {
+                title: "Heartwood Diary",
+                description: "Heartwood Diary is a private multi-year diary for today's thoughts and life's patterns.",
+                previewAlt: "Heartwood Diary app preview",
+                navBrand: "Heartwood Diary",
+                navSub: "Årsringar",
+                eyebrow: "Private multi-year diary",
+                heroTitle: "Heartwood Diary",
+                tagline: "Today's thoughts. Life's patterns. A quiet place to write, return, and see how time shapes your memories.",
+                launchStatus: "Launch for iPhone and iPad in preparation",
+                exploreLink: "See the app",
+                experienceKicker: "Writing first",
+                experienceTitle: "Build a diary with depth, not just length.",
+                experienceLede: "Heartwood Diary is made for short daily notes, photos, voice memories, and same-date reflections year after year. It should feel less like a feed and more like a book you return to.",
+                featureTodayTitle: "Centered on today",
+                featureTodayText: "Write a few lines now and meet earlier years on the same date as your diary grows.",
+                featureMediaTitle: "Richer memories",
+                featureMediaText: "Add photos and voice notes when words do not carry the whole feeling.",
+                featureContextTitle: "Weather and place",
+                featureContextText: "Keep the context around a day with weather and place names when you choose to.",
+                featureInsightsTitle: "Insights over time",
+                featureInsightsText: "Local analysis helps you notice writing patterns and recurring themes without ads or tracking.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Clear privacy information, without fine-print surprises.",
+                privacyLede: "The app requires no account, uses no ad networks, and does not send diary content to developer-operated servers. iCloud, Apple Weather, location services, and Apple purchases are used only when their features are active.",
+                privacyPointOneTitle: "No tracking",
+                privacyPointOneText: "No ads, no third-party analytics, and no Digilaw account required.",
+                privacyPointTwoTitle: "iCloud on your terms",
+                privacyPointTwoText: "Sync can use your private iCloud account if you enable it.",
+                privacyPointThreeTitle: "Password-protected exports",
+                privacyPointThreeText: "Backups and exports require a password and are encrypted before they are saved or shared.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Privacy Policy",
+                supportLabel: "Support"
+            },
+            es: {
+                title: "Anillos del tiempo | Heartwood Diary",
+                description: "Heartwood Diary es un diario privado de varios años para los pensamientos de hoy y los patrones de la vida.",
+                previewAlt: "Vista previa de Heartwood Diary",
+                navBrand: "Anillos del tiempo",
+                navSub: "Heartwood Diary",
+                eyebrow: "Diario privado de varios años",
+                heroTitle: "Anillos del tiempo",
+                tagline: "Los pensamientos de hoy. Los patrones de la vida. Un lugar tranquilo para escribir, volver y ver cómo el tiempo da forma a tus recuerdos.",
+                launchStatus: "Lanzamiento para iPhone y iPad en preparación",
+                exploreLink: "Ver la app",
+                experienceKicker: "Primero, escribir",
+                experienceTitle: "Construye un diario con profundidad, no solo con extensión.",
+                experienceLede: "Heartwood Diary está pensado para notas breves diarias, fotos, recuerdos de voz y relecturas de la misma fecha año tras año. Debe sentirse menos como un feed y más como un libro al que vuelves.",
+                featureTodayTitle: "Centrado en hoy",
+                featureTodayText: "Escribe unas líneas ahora y encuentra años anteriores en la misma fecha cuando tu diario crezca.",
+                featureMediaTitle: "Recuerdos más ricos",
+                featureMediaText: "Añade fotos y notas de voz cuando las palabras no alcancen para guardar toda la sensación.",
+                featureContextTitle: "Clima y lugar",
+                featureContextText: "Guarda el contexto del día con clima y nombres de lugares cuando tú lo elijas.",
+                featureInsightsTitle: "Insights con el tiempo",
+                featureInsightsText: "El análisis local te ayuda a ver patrones de escritura y temas recurrentes sin anuncios ni rastreo.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Privacidad clara, sin sorpresas en la letra pequeña.",
+                privacyLede: "La app no requiere cuenta, no usa redes publicitarias y no envía el contenido del diario a servidores operados por el desarrollador. iCloud, Apple Weather, los servicios de ubicación y las compras de Apple se usan solo cuando sus funciones están activas.",
+                privacyPointOneTitle: "Sin rastreo",
+                privacyPointOneText: "Sin anuncios, sin análisis de terceros y sin cuenta de Digilaw.",
+                privacyPointTwoTitle: "iCloud bajo tu control",
+                privacyPointTwoText: "La sincronización puede usar tu cuenta privada de iCloud si la activas.",
+                privacyPointThreeTitle: "Exportaciones con contraseña",
+                privacyPointThreeText: "Las copias y exportaciones requieren contraseña y se cifran antes de guardarse o compartirse.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Política de privacidad",
+                supportLabel: "Soporte"
+            },
+            fr: {
+                title: "Bois de Coeur | Heartwood Diary",
+                description: "Heartwood Diary est un journal privé sur plusieurs années pour les pensées du jour et les motifs de la vie.",
+                previewAlt: "Apercu de l'app Heartwood Diary",
+                navBrand: "Bois de Coeur",
+                navSub: "Heartwood Diary",
+                eyebrow: "Journal privé sur plusieurs années",
+                heroTitle: "Bois de Coeur",
+                tagline: "Les pensées d'aujourd'hui. Les motifs de la vie. Un endroit calme pour écrire, revenir et voir comment le temps façonne tes souvenirs.",
+                launchStatus: "Lancement pour iPhone et iPad en préparation",
+                exploreLink: "Voir l'app",
+                experienceKicker: "L'écriture d'abord",
+                experienceTitle: "Construis un journal avec de la profondeur, pas seulement de la longueur.",
+                experienceLede: "Heartwood Diary est conçu pour de courtes notes quotidiennes, des photos, des souvenirs vocaux et des retours à la même date année après année. Il doit ressembler moins à un fil et plus à un livre auquel tu reviens.",
+                featureTodayTitle: "Centré sur aujourd'hui",
+                featureTodayText: "Écris quelques lignes maintenant et retrouve les années précédentes à la même date quand ton journal grandit.",
+                featureMediaTitle: "Souvenirs plus riches",
+                featureMediaText: "Ajoute des photos et des notes vocales quand les mots ne portent pas toute la sensation.",
+                featureContextTitle: "Météo et lieu",
+                featureContextText: "Garde le contexte d'une journée avec la météo et les noms de lieux quand tu le choisis.",
+                featureInsightsTitle: "Insights au fil du temps",
+                featureInsightsText: "L'analyse locale t'aide à remarquer tes rythmes d'écriture et les thèmes qui reviennent, sans publicité ni suivi.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Une confidentialité claire, sans surprise en petits caractères.",
+                privacyLede: "L'app ne nécessite aucun compte, n'utilise aucun réseau publicitaire et n'envoie pas le contenu du journal à des serveurs opérés par le développeur. iCloud, Apple Weather, les services de localisation et les achats Apple sont utilisés uniquement lorsque leurs fonctions sont actives.",
+                privacyPointOneTitle: "Aucun suivi",
+                privacyPointOneText: "Pas de publicité, pas d'analyse tierce et aucun compte Digilaw requis.",
+                privacyPointTwoTitle: "iCloud selon ton choix",
+                privacyPointTwoText: "La synchronisation peut utiliser ton compte iCloud privé si tu l'actives.",
+                privacyPointThreeTitle: "Exports avec mot de passe",
+                privacyPointThreeText: "Les sauvegardes et exports exigent un mot de passe et sont chiffrés avant d'être enregistrés ou partagés.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Politique de confidentialité",
+                supportLabel: "Assistance"
+            },
+            it: {
+                title: "Anelli del tempo | Heartwood Diary",
+                description: "Heartwood Diary è un diario privato pluriennale per i pensieri di oggi e i motivi della vita.",
+                previewAlt: "Anteprima dell'app Heartwood Diary",
+                navBrand: "Anelli del tempo",
+                navSub: "Heartwood Diary",
+                eyebrow: "Diario privato pluriennale",
+                heroTitle: "Anelli del tempo",
+                tagline: "I pensieri di oggi. I motivi della vita. Un luogo tranquillo in cui scrivere, tornare e vedere come il tempo dà forma ai ricordi.",
+                launchStatus: "Lancio per iPhone e iPad in preparazione",
+                exploreLink: "Vedi l'app",
+                experienceKicker: "Prima la scrittura",
+                experienceTitle: "Crea un diario con profondità, non solo con lunghezza.",
+                experienceLede: "Heartwood Diary è pensato per brevi note quotidiane, foto, ricordi vocali e riletture della stessa data anno dopo anno. Deve sembrare meno un feed e più un libro a cui tornare.",
+                featureTodayTitle: "Focalizzato su oggi",
+                featureTodayText: "Scrivi qualche riga ora e ritrova gli anni precedenti nella stessa data quando il diario cresce.",
+                featureMediaTitle: "Ricordi più ricchi",
+                featureMediaText: "Aggiungi foto e note vocali quando le parole non bastano a conservare tutta la sensazione.",
+                featureContextTitle: "Meteo e luogo",
+                featureContextText: "Salva il contesto della giornata con meteo e nomi dei luoghi quando lo scegli.",
+                featureInsightsTitle: "Insight nel tempo",
+                featureInsightsText: "L'analisi locale ti aiuta a notare schemi di scrittura e temi ricorrenti senza annunci né tracciamento.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Privacy chiara, senza sorprese in piccolo.",
+                privacyLede: "L'app non richiede account, non usa reti pubblicitarie e non invia il contenuto del diario a server gestiti dallo sviluppatore. iCloud, Apple Weather, i servizi di localizzazione e gli acquisti Apple vengono usati solo quando le relative funzioni sono attive.",
+                privacyPointOneTitle: "Nessun tracciamento",
+                privacyPointOneText: "Nessuna pubblicità, nessuna analisi di terze parti e nessun account Digilaw richiesto.",
+                privacyPointTwoTitle: "iCloud alle tue condizioni",
+                privacyPointTwoText: "La sincronizzazione può usare il tuo account iCloud privato se la attivi.",
+                privacyPointThreeTitle: "Export con password",
+                privacyPointThreeText: "Backup ed export richiedono una password e vengono cifrati prima di essere salvati o condivisi.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Informativa sulla privacy",
+                supportLabel: "Supporto"
+            },
+            "pt-BR": {
+                title: "Anéis do Tempo | Heartwood Diary",
+                description: "Heartwood Diary é um diário privado de vários anos para os pensamentos de hoje e os padrões da vida.",
+                previewAlt: "Previa do app Heartwood Diary",
+                navBrand: "Anéis do Tempo",
+                navSub: "Heartwood Diary",
+                eyebrow: "Diário privado de vários anos",
+                heroTitle: "Anéis do Tempo",
+                tagline: "Os pensamentos de hoje. Os padrões da vida. Um lugar tranquilo para escrever, voltar e ver como o tempo molda suas memórias.",
+                launchStatus: "Lançamento para iPhone e iPad em preparação",
+                exploreLink: "Ver o app",
+                experienceKicker: "A escrita em primeiro lugar",
+                experienceTitle: "Crie um diário com profundidade, não apenas com extensão.",
+                experienceLede: "Heartwood Diary foi feito para notas diárias curtas, fotos, memórias de voz e lembranças na mesma data ano após ano. Deve parecer menos um feed e mais um livro ao qual você volta.",
+                featureTodayTitle: "Focado no hoje",
+                featureTodayText: "Escreva algumas linhas agora e reencontre anos anteriores na mesma data conforme o diário cresce.",
+                featureMediaTitle: "Memórias mais ricas",
+                featureMediaText: "Adicione fotos e notas de voz quando as palavras não carregarem toda a sensação.",
+                featureContextTitle: "Clima e lugar",
+                featureContextText: "Guarde o contexto do dia com clima e nomes de lugares quando você escolher.",
+                featureInsightsTitle: "Insights ao longo do tempo",
+                featureInsightsText: "A análise local ajuda você a perceber padrões de escrita e temas recorrentes sem anúncios nem rastreamento.",
+                privacyKicker: "Local-first",
+                privacyTitle: "Privacidade clara, sem surpresas nas letras miúdas.",
+                privacyLede: "O app não exige conta, não usa redes de anúncios e não envia o conteúdo do diário para servidores operados pelo desenvolvedor. iCloud, Apple Weather, serviços de localização e compras pela Apple são usados apenas quando as respectivas funções estão ativas.",
+                privacyPointOneTitle: "Sem rastreamento",
+                privacyPointOneText: "Sem anúncios, sem análise de terceiros e sem necessidade de conta Digilaw.",
+                privacyPointTwoTitle: "iCloud sob seu controle",
+                privacyPointTwoText: "A sincronização pode usar sua conta privada do iCloud se você ativar esse recurso.",
+                privacyPointThreeTitle: "Exportações com senha",
+                privacyPointThreeText: "Backups e exportações exigem senha e são criptografados antes de serem salvos ou compartilhados.",
+                footerCompany: "Digilaw Sverige AB",
+                privacyLink: "Política de Privacidade",
+                supportLabel: "Suporte"
+            }
+        };
 
-        function setLang(lang) {
-            // Uppdatera HTML lang-attribut
-            document.documentElement.lang = lang;
-            
-            // Uppdatera knappar
-            const langs = ['sv', 'en', 'es', 'fr', 'it', 'pt'];
-            langs.forEach(l => {
-                const btn = document.getElementById('btn-' + l);
-                if (btn) {
-                    btn.className = l === lang ? 'active' : '';
-                }
-            });
-            
-            // Spara preferens
-            try { localStorage.setItem('preferredLang', lang); } catch(e) {}
+        function storedLanguage() {
+            try {
+                return localStorage.getItem("arsringar-language");
+            } catch {
+                return null;
+            }
         }
 
-        // Identifiera och sätt automatiskt språk vid sidladdning
-        document.addEventListener('DOMContentLoaded', () => {
-            let userLang = 'sv'; // Standard
+        function rememberLanguage(lang) {
+            const normalized = normalizeLanguage(lang);
             try {
-                const stored = localStorage.getItem('preferredLang');
-                if (stored) {
-                    userLang = stored;
-                } else {
-                    const browserLang = navigator.language || navigator.userLanguage;
-                    const baseLang = browserLang.split('-')[0];
-                    const supported = ['sv', 'en', 'es', 'fr', 'it', 'pt'];
-                    if (supported.includes(baseLang)) {
-                        userLang = baseLang;
-                    } else if (browserLang.startsWith('en')) {
-                        userLang = 'en';
-                    }
-                }
-            } catch(e) {}
-            
-            setLang(userLang);
-            
-            // Bygg ihop e-postadressen dynamiskt för att skydda mot spam-bottar
-            // Det bevarar span-taggarna med översättningen ("Support: ") och ändrar enbart ".email-text"
-            document.querySelectorAll('.spam-safe').forEach(function(el) {
-                const name = el.getAttribute('data-n');
-                const domain = el.getAttribute('data-d');
-                if (name && domain) {
-                    const email = name + '@' + domain;
-                    el.href = 'mailto:' + email;
-                    
-                    const textEl = el.querySelector('.email-text');
-                    if (textEl) {
-                        textEl.textContent = email; // Byter ut platshållartexten "e-post"
-                    } else {
-                        el.textContent = email;
-                    }
+                localStorage.setItem("arsringar-language", normalized);
+            } catch {
+                // localStorage can be unavailable in strict privacy contexts.
+            }
+        }
+
+        function normalizeLanguage(value) {
+            if (!value) {
+                return null;
+            }
+            const cleaned = String(value).trim().replace("_", "-");
+            const lower = cleaned.toLowerCase();
+            const aliases = {
+                "pt": "pt-BR",
+                "pt-br": "pt-BR",
+                "pt-brasil": "pt-BR",
+                "pt-brazil": "pt-BR"
+            };
+            if (aliases[lower]) {
+                return aliases[lower];
+            }
+            const exact = supportedLanguages.find((lang) => lang.toLowerCase() === lower);
+            if (exact) {
+                return exact;
+            }
+            const prefix = lower.split("-")[0];
+            return supportedLanguages.find((lang) => lang.toLowerCase() === prefix) || null;
+        }
+
+        function initialLanguage() {
+            const params = new URLSearchParams(window.location.search);
+            const requested = params.get("lang");
+            const stored = storedLanguage();
+            const browser = navigator.language || "sv";
+            return [requested, stored, browser, "sv"].map(normalizeLanguage).find(Boolean) || "sv";
+        }
+
+        function localizedUrl(path, lang) {
+            return `${path}?lang=${encodeURIComponent(lang)}`;
+        }
+
+        function setLanguage(lang, updateUrl = true) {
+            const dictionary = copy[lang] || copy.sv;
+            document.documentElement.lang = lang;
+            document.title = dictionary.title;
+            const metaDescription = document.querySelector('meta[name="description"]');
+            if (metaDescription) {
+                metaDescription.setAttribute("content", dictionary.description);
+            }
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                const key = element.getAttribute("data-i18n");
+                if (dictionary[key]) {
+                    element.textContent = dictionary[key];
                 }
             });
+            document.querySelectorAll("[data-lang]").forEach((button) => {
+                const active = button.getAttribute("data-lang") === lang;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            const privacyLink = document.getElementById("privacy-link");
+            if (privacyLink) {
+                privacyLink.href = localizedUrl("privacy.html", lang);
+            }
+            const screenshot = screenshots[lang] || screenshots.sv;
+            const previewBackdrop = document.getElementById("preview-backdrop");
+            const previewPhone = document.getElementById("preview-phone");
+            if (previewBackdrop) {
+                previewBackdrop.src = screenshot;
+            }
+            if (previewPhone) {
+                previewPhone.src = screenshot;
+                previewPhone.alt = dictionary.previewAlt || copy.en.previewAlt;
+            }
+            rememberLanguage(lang);
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set("lang", lang);
+                window.history.replaceState({}, "", url);
+            }
+        }
+
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+            button.addEventListener("click", () => setLanguage(button.getAttribute("data-lang")));
         });
+
+        function decodeEmailPart(value) {
+            return atob(value).replace(/\s/g, "");
+        }
+
+        function hydrateEmailLinks() {
+            document.querySelectorAll(".spam-safe").forEach((element) => {
+                const user = element.getAttribute("data-u");
+                const host = element.getAttribute("data-h");
+                if (user && host) {
+                    const email = `${decodeEmailPart(user)}@${decodeEmailPart(host)}`;
+                    element.href = `mailto:${email}`;
+                    element.textContent = email;
+                }
+            });
+        }
+
+        hydrateEmailLinks();
+
+        const initialLang = initialLanguage();
+        const requestedLang = new URLSearchParams(window.location.search).get("lang");
+        setLanguage(initialLang, requestedLang !== initialLang);
     </script>
 </body>
 </html>
