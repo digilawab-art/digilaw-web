@@ -245,9 +245,9 @@ h1 {
     margin-top: 34px;
 }
 
-.btn-primary,
+.launch-status,
 .text-link {
-    min-height: 52px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -256,40 +256,16 @@ h1 {
     text-decoration: none;
 }
 
-.btn-primary {
+.launch-status {
     gap: 10px;
-    padding: 0 32px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 1.02rem;
-    letter-spacing: 0.01em;
-    box-shadow: 0 16px 38px rgba(64, 48, 36, 0.24);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
+    color: var(--ink);
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 50px rgba(64, 48, 36, 0.3);
-    background: color-mix(in srgb, var(--ink) 88%, var(--sage));
-    outline: none;
-}
-
-.text-link {
-    padding: 0 4px;
-    color: var(--sage);
-}
-
-.hero-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 22px auto 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.status-dot {
+.launch-status::before {
+    content: "";
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -297,34 +273,9 @@ h1 {
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--sage) 16%, transparent);
 }
 
-.trust-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 22px;
-    margin: 22px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.trust-row li {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 0.86rem;
-    font-weight: 640;
-}
-
-.trust-row li::before {
-    content: "";
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526f5a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 11px no-repeat,
-        color-mix(in srgb, var(--sage) 20%, transparent);
+.text-link {
+    padding: 0 4px;
+    color: var(--sage);
 }
 
 .text-link:hover,
@@ -470,67 +421,6 @@ h1 {
     color: var(--ink);
 }
 
-.closing-band {
-    position: relative;
-    overflow: hidden;
-    padding: 104px 24px 110px;
-    text-align: center;
-    background:
-        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
-    border-top: 1px solid var(--line);
-}
-
-.rings {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(760px, 128%);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    color: var(--sage);
-    opacity: 0.16;
-    pointer-events: none;
-    -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
-    mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
-}
-
-.rings svg {
-    width: 100%;
-    height: 100%;
-}
-
-.closing-inner {
-    position: relative;
-    z-index: 1;
-    width: min(680px, 100%);
-    margin: 0 auto;
-}
-
-.closing-band .section-kicker,
-.closing-band .section-lede {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.closing-band .section-title {
-    max-width: none;
-    margin-top: 6px;
-}
-
-.closing-band .section-lede {
-    max-width: 560px;
-}
-
-.closing-band .hero-actions {
-    margin-top: 34px;
-}
-
-.cta-note {
-    margin: 18px 0 0;
-    color: var(--muted);
-    font-size: 0.86rem;
-}
-
 footer {
     padding: 36px 24px;
 }
@@ -646,32 +536,10 @@ footer {
         align-items: flex-start;
         flex-direction: column;
     }
-
-    .hero-actions {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .btn-primary {
-        width: 100%;
-    }
-
-    .closing-band {
-        padding: 74px 20px 80px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    .btn-primary {
-        transition: none;
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-        transform: none;
     }
 }
