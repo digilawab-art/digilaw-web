@@ -1,14 +1,21 @@
 :root {
     color-scheme: light dark;
     --paper: #f4efe7;
+    --paper-rgb: 244 239 231;
     --paper-deep: #ebe1d3;
+    --paper-deep-rgb: 235 225 211;
     --ink: #201c19;
+    --ink-rgb: 32 28 25;
     --muted: #655d56;
     --line: rgba(32, 28, 25, 0.14);
+    --line-rgb: 32 28 25;
     --surface: rgba(255, 252, 247, 0.78);
     --surface-solid: #fffaf3;
+    --surface-solid-rgb: 255 250 243;
     --sage: #526f5a;
+    --sage-rgb: 82 111 90;
     --sage-soft: #dfe8de;
+    --sage-soft-rgb: 223 232 222;
     --clay: #9d5c3d;
     --blue: #405f72;
     --plum: #6d5366;
@@ -20,14 +27,21 @@
 @media (prefers-color-scheme: dark) {
     :root {
         --paper: #171513;
+        --paper-rgb: 23 21 19;
         --paper-deep: #211d19;
+        --paper-deep-rgb: 33 29 25;
         --ink: #f5efe6;
+        --ink-rgb: 245 239 230;
         --muted: #c1b7aa;
         --line: rgba(245, 239, 230, 0.16);
+        --line-rgb: 245 239 230;
         --surface: rgba(35, 31, 27, 0.78);
         --surface-solid: #211d19;
+        --surface-solid-rgb: 33 29 25;
         --sage: #9fb99e;
+        --sage-rgb: 159 185 158;
         --sage-soft: #2a352b;
+        --sage-soft-rgb: 42 53 43;
         --clay: #d19673;
         --blue: #91b3c6;
         --plum: #c5a6bd;
@@ -65,6 +79,7 @@ body::before {
         linear-gradient(rgba(32, 28, 25, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(32, 28, 25, 0.025) 1px, transparent 1px);
     background-size: 42px 42px;
+    -webkit-mask-image: linear-gradient(180deg, black, transparent 80%);
     mask-image: linear-gradient(180deg, black, transparent 80%);
 }
 
@@ -88,8 +103,8 @@ a {
     justify-content: space-between;
     gap: 16px;
     padding: 18px max(22px, env(safe-area-inset-left)) 14px max(22px, env(safe-area-inset-right));
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    background: rgb(var(--paper-rgb) / 0.82);
+    border-bottom: 1px solid rgb(var(--line-rgb) / 0.70);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
@@ -133,7 +148,7 @@ a {
     padding: 3px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+    background: rgb(var(--surface-solid-rgb) / 0.72);
 }
 
 .lang-switcher button {
@@ -165,6 +180,7 @@ a {
 .hero {
     position: relative;
     min-height: 88svh;
+    min-height: 88vh;
     display: grid;
     place-items: center;
     padding: 104px 24px 74px;
@@ -192,7 +208,7 @@ a {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, color-mix(in srgb, var(--paper) 86%, transparent), color-mix(in srgb, var(--paper) 70%, transparent) 48%, var(--paper) 100%),
+        linear-gradient(180deg, rgb(var(--paper-rgb) / 0.86), rgb(var(--paper-rgb) / 0.70) 48%, var(--paper) 100%),
         linear-gradient(90deg, var(--paper), transparent 38%, transparent 62%, var(--paper));
 }
 
@@ -260,7 +276,7 @@ h1 {
     gap: 10px;
     padding: 0 18px;
     border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
+    background: rgb(var(--surface-solid-rgb) / 0.84);
     color: var(--ink);
 }
 
@@ -270,7 +286,7 @@ h1 {
     height: 8px;
     border-radius: 50%;
     background: var(--sage);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--sage) 16%, transparent);
+    box-shadow: 0 0 0 5px rgb(var(--sage-rgb) / 0.16);
 }
 
 .text-link {
@@ -373,7 +389,7 @@ h1 {
     padding: 12px;
     border: 1px solid var(--line);
     border-radius: 42px;
-    background: color-mix(in srgb, var(--ink) 92%, #000 8%);
+    background: rgb(var(--ink-rgb) / 0.92);
     box-shadow: var(--shadow);
 }
 
@@ -386,7 +402,7 @@ h1 {
 
 .privacy-band {
     background:
-        linear-gradient(180deg, color-mix(in srgb, var(--sage-soft) 74%, transparent), transparent 100%),
+        linear-gradient(180deg, rgb(var(--sage-soft-rgb) / 0.74), transparent 100%),
         var(--paper-deep);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
@@ -411,7 +427,7 @@ h1 {
     padding: 18px 20px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+    background: rgb(var(--surface-solid-rgb) / 0.72);
     color: var(--muted);
 }
 
@@ -500,6 +516,7 @@ footer {
     }
 
     .hero {
+        min-height: 90vh;
         min-height: 90svh;
         padding: 118px 20px 54px;
     }
