@@ -103,37 +103,30 @@ a {
 .lang-switcher {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 3px;
+    gap: 9px;
+    min-height: 38px;
+    padding: 4px 6px 4px 12px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
 }
 
-.lang-switcher button {
-    width: 38px;
+.lang-switcher-label {
+    color: var(--muted);
+    font: 760 0.74rem/1 var(--sans);
+    text-transform: uppercase;
+}
+
+.lang-switcher select {
+    min-width: 178px;
     height: 30px;
     border: 0;
     border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font: 700 0.72rem/1 var(--sans);
-}
-
-.lang-switcher button:hover,
-.lang-switcher button:focus-visible {
-    color: var(--ink);
-    outline: none;
-}
-
-.lang-switcher button.active {
+    padding: 0 30px 0 12px;
     background: var(--ink);
     color: var(--paper);
-}
-
-.lang-switcher button[data-lang="pt-BR"] {
-    width: 54px;
+    cursor: pointer;
+    font: 760 0.82rem/1 var(--sans);
 }
 
 .policy-shell {
@@ -278,20 +271,13 @@ footer {
     }
 
     .lang-switcher {
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-        border-radius: 999px;
-        gap: 2px;
+        gap: 7px;
+        padding-left: 10px;
     }
 
-    .lang-switcher button {
-        width: 31px;
-        height: 28px;
-        font-size: 0.68rem;
-    }
-
-    .lang-switcher button[data-lang="pt-BR"] {
-        width: 48px;
+    .lang-switcher select {
+        min-width: 142px;
+        max-width: 48vw;
     }
 
     .policy-shell {

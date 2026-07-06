@@ -1,12 +1,12 @@
 (() => {
     const defaultOptions = {
-        defaultLanguage: "sv",
+        defaultLanguage: "en",
         descriptionKey: "description",
         storageKey: "arsringar-language",
         titleKey: "title"
     };
 
-    const defaultLanguages = ["sv", "en", "es", "fr", "it", "pt-BR"];
+    const defaultLanguages = ["sv", "en", "en-GB", "en-AU", "en-CA", "da", "de-DE", "es-ES", "es-MX", "fi", "fr-FR", "fr-CA", "it", "nl-NL", "no", "pt-BR", "pt-PT"];
 
     function supportedLanguages(copy, explicitLanguages) {
         return explicitLanguages || Object.keys(copy || {}).filter((key) => key !== "default");
@@ -37,7 +37,17 @@
             const cleaned = String(value).trim().replace("_", "-");
             const lower = cleaned.toLowerCase();
             const aliases = {
-                pt: "pt-BR",
+                da: "da",
+                de: "de-DE",
+                en: "en",
+                es: "es-ES",
+                fi: "fi",
+                fr: "fr-FR",
+                nb: "no",
+                nn: "no",
+                no: "no",
+                nl: "nl-NL",
+                pt: "pt-PT",
                 "pt-br": "pt-BR",
                 "pt-brasil": "pt-BR",
                 "pt-brazil": "pt-BR"
@@ -58,8 +68,7 @@
         const params = new URLSearchParams(window.location.search);
         const requested = params.get("lang");
         const stored = storedLanguage(storageKey);
-        const browser = navigator.language || defaultLanguage;
-        return [requested, stored, browser, defaultLanguage].map(normalizeLanguage).find(Boolean) || defaultLanguage;
+        return [requested, stored, defaultLanguage].map(normalizeLanguage).find(Boolean) || defaultLanguage;
     }
 
     function localizedUrl(path, lang) {
@@ -89,7 +98,7 @@
 
     function initPage(options) {
         const config = { ...defaultOptions, ...options };
-        const languages = supportedLanguages(config.copy, config.languages || defaultLanguages);
+        const languages = supportedLanguages(config.copy, config.languages) || defaultLanguages;
         const normalizeLanguage = languageNormalizer(languages);
         const copy = config.copy || {};
         const fallback = copy[config.defaultLanguage] || copy.sv || {};
@@ -123,6 +132,10 @@
                 button.setAttribute("aria-pressed", String(active));
             });
 
+            document.querySelectorAll("[data-lang-select]").forEach((select) => {
+                select.value = normalized;
+            });
+
             updateLinkedPages(config.linkedPages || [], normalized);
 
             if (typeof config.onLanguageChange === "function") {
@@ -140,6 +153,18 @@
 
         document.querySelectorAll("[data-lang]").forEach((button) => {
             button.addEventListener("click", () => setLanguage(button.getAttribute("data-lang")));
+        });
+
+        document.querySelectorAll("[data-lang-select]").forEach((select) => {
+            select.innerHTML = "";
+            languages.forEach((lang) => {
+                const option = document.createElement("option");
+                const dictionary = copy[lang] || {};
+                option.value = lang;
+                option.textContent = dictionary.languageName || lang;
+                select.appendChild(option);
+            });
+            select.addEventListener("change", () => setLanguage(select.value));
         });
 
         hydrateEmailLinks();
