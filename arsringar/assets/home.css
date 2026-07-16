@@ -241,11 +241,10 @@ h1 {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 16px;
     margin-top: 34px;
 }
 
-.btn-primary,
 .text-link {
     min-height: 52px;
     display: inline-flex;
@@ -256,23 +255,22 @@ h1 {
     text-decoration: none;
 }
 
-.btn-primary {
-    gap: 10px;
-    padding: 0 32px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 1.02rem;
-    letter-spacing: 0.01em;
-    box-shadow: 0 16px 38px rgba(64, 48, 36, 0.24);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+.app-store-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 50px rgba(64, 48, 36, 0.3);
-    background: color-mix(in srgb, var(--ink) 88%, var(--sage));
-    outline: none;
+.app-store-badge img {
+    display: block;
+    width: 180px;
+    height: 60px;
+}
+
+.app-store-badge:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 5px;
 }
 
 .text-link {
@@ -649,11 +647,7 @@ footer {
 
     .hero-actions {
         flex-direction: column;
-        gap: 12px;
-    }
-
-    .btn-primary {
-        width: 100%;
+        gap: 16px;
     }
 
     .closing-band {
@@ -666,12 +660,4 @@ footer {
         scroll-behavior: auto;
     }
 
-    .btn-primary {
-        transition: none;
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-        transform: none;
-    }
 }
