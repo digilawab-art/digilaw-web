@@ -9,7 +9,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Dagboken lagras främst på din enhet och kan synkas via ditt privata iCloud om du aktiverar det.",
         "updatedTitle": "Senast uppdaterad",
-        "updatedText": "5 juli 2026. Policyn gäller Årsringar för iPhone och iPad.",
+        "updatedText": "20 juli 2026. Policyn gäller Årsringar för iPhone och iPad.",
         "storedItemTwo": "Dagboksinnehåll skickas inte till utvecklarstyrda servrar.",
         "storedItemThree": "Appen kräver inget konto.",
         "purchasesTitle": "Köp och Premium",
@@ -36,9 +36,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Lokal analys och spårning",
         "analysisText": "Insiktsanalysen körs lokalt på din enhet. Du kan stänga av lokal AI-analys och personbaserade insikter i Inställningar. Vi använder inte statistikverktyg, annonsnätverk eller tredjepartsspårning för dagboksinnehåll. Köp hanteras av Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Upplåsning sker med iOS inbyggda skydd. Biometrisk data lämnar aldrig din enhet.",
+        "biometricText": "Upplåsning sker med iOS inbyggda skydd. Biometrisk data lämnar aldrig din enhet. När du använder en separat dagbokskod lagrar appen inte själva koden, utan information i nyckelringen (Keychain) på den här enheten som gör att koden kan verifieras på ett säkert sätt.",
         "contactTitle": "Kontakt",
-        "contactText": "Frågor om integritet? Kontakta oss via App Store-sidan."
+        "contactText": "Frågor om integritet? Kontakta oss på"
     },
     "en": {
         "backLink": "Back",
@@ -50,7 +50,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Your diary is stored primarily on your device and can sync through your private iCloud if you enable it.",
         "updatedTitle": "Last updated",
-        "updatedText": "July 5, 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
+        "updatedText": "July 20, 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
         "storedItemTwo": "Diary content is not sent to developer-operated servers.",
         "storedItemThree": "The app does not require an account.",
         "purchasesTitle": "Purchases and Premium",
@@ -77,9 +77,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Local analysis and tracking",
         "analysisText": "Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in Settings. We do not use analytics tools, ad networks, or third-party tracking for diary content. Purchases are handled by Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device.",
+        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device. When you use a separate diary passcode, the app stores information in the Keychain on this device that allows the passcode to be verified securely—not the passcode itself.",
         "contactTitle": "Contact",
-        "contactText": "Questions about privacy? Contact us through the App Store page."
+        "contactText": "Questions about privacy? Contact us at"
     },
     "en-GB": {
         "backLink": "Back",
@@ -91,7 +91,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Your diary is stored primarily on your device and can sync through your private iCloud if you enable it.",
         "updatedTitle": "Last updated",
-        "updatedText": "5 July 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
+        "updatedText": "20 July 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
         "storedItemTwo": "Diary content is not sent to developer-operated servers.",
         "storedItemThree": "The app does not require an account.",
         "purchasesTitle": "Purchases and Premium",
@@ -118,9 +118,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Local analysis and tracking",
         "analysisText": "Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in Settings. We do not use analytics tools, ad networks, or third-party tracking for diary content. Purchases are handled by Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device.",
+        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device. When you use a separate diary passcode, the app stores information in the Keychain on this device that allows the passcode to be verified securely—not the passcode itself.",
         "contactTitle": "Contact",
-        "contactText": "Questions about privacy? Contact us through the App Store page."
+        "contactText": "Questions about privacy? Contact us at"
     },
     "en-AU": {
         "backLink": "Back",
@@ -132,7 +132,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Your diary is stored primarily on your device and can sync through your private iCloud if you enable it.",
         "updatedTitle": "Last updated",
-        "updatedText": "5 July 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
+        "updatedText": "20 July 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
         "storedItemTwo": "Diary content is not sent to developer-operated servers.",
         "storedItemThree": "The app does not require an account.",
         "purchasesTitle": "Purchases and Premium",
@@ -159,9 +159,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Local analysis and tracking",
         "analysisText": "Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in Settings. We do not use analytics tools, ad networks, or third-party tracking for diary content. Purchases are handled by Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device.",
+        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device. When you use a separate diary passcode, the app stores information in the Keychain on this device that allows the passcode to be verified securely—not the passcode itself.",
         "contactTitle": "Contact",
-        "contactText": "Questions about privacy? Contact us through the App Store page."
+        "contactText": "Questions about privacy? Contact us at"
     },
     "en-CA": {
         "backLink": "Back",
@@ -173,7 +173,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Your diary is stored primarily on your device and can sync through your private iCloud if you enable it.",
         "updatedTitle": "Last updated",
-        "updatedText": "July 5, 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
+        "updatedText": "July 20, 2026. This policy applies to Heartwood Diary for iPhone and iPad.",
         "storedItemTwo": "Diary content is not sent to developer-operated servers.",
         "storedItemThree": "The app does not require an account.",
         "purchasesTitle": "Purchases and Premium",
@@ -200,9 +200,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Local analysis and tracking",
         "analysisText": "Insight analysis runs locally on your device. You can turn off local AI analysis and person-based insights in Settings. We do not use analytics tools, ad networks, or third-party tracking for diary content. Purchases are handled by Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device.",
+        "biometricText": "Unlocking uses built-in iOS protection. Biometric data never leaves your device. When you use a separate diary passcode, the app stores information in the Keychain on this device that allows the passcode to be verified securely—not the passcode itself.",
         "contactTitle": "Contact",
-        "contactText": "Questions about privacy? Contact us through the App Store page."
+        "contactText": "Questions about privacy? Contact us at"
     },
     "da": {
         "backLink": "Tilbage",
@@ -214,7 +214,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Lokalt først",
         "summaryThreeText": "Dagbogen gemmes primært på din enhed og kan synkronisere via din private iCloud, hvis du slår det til.",
         "updatedTitle": "Senest opdateret",
-        "updatedText": "5. juli 2026. Denne politik gælder Årsringe til iPhone og iPad.",
+        "updatedText": "20. juli 2026. Denne politik gælder Årsringe til iPhone og iPad.",
         "storedItemTwo": "Dagbogsindhold sendes ikke til servere drevet af udvikleren.",
         "storedItemThree": "Appen kræver ingen konto.",
         "purchasesTitle": "Køb og Premium",
@@ -241,9 +241,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Lokal analyse og sporing",
         "analysisText": "Indsigtsanalysen kører lokalt på din enhed. Du kan slå lokal AI-analyse og personbaserede indsigter fra i Indstillinger. Vi bruger ikke statistikværktøjer, annoncenetværk eller tredjepartssporing til dagbogsindhold. Køb håndteres af Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Oplåsning sker med iOS' indbyggede beskyttelse. Biometriske data forlader aldrig din enhed.",
+        "biometricText": "Oplåsning sker med iOS' indbyggede beskyttelse. Biometriske data forlader aldrig din enhed. Når du bruger en separat dagbogskode, gemmer appen ikke selve koden, men oplysninger i nøgleringen (Keychain) på denne enhed, som gør det muligt at kontrollere koden på en sikker måde.",
         "contactTitle": "Kontakt",
-        "contactText": "Spørgsmål om privatliv? Kontakt os via App Store-siden."
+        "contactText": "Spørgsmål om privatliv? Kontakt os på"
     },
     "de-DE": {
         "backLink": "Zurück",
@@ -255,7 +255,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Lokal zuerst",
         "summaryThreeText": "Dein Tagebuch wird hauptsächlich auf deinem Gerät gespeichert und kann über deine private iCloud synchronisiert werden, wenn du dies aktivierst.",
         "updatedTitle": "Zuletzt aktualisiert",
-        "updatedText": "5. Juli 2026. Diese Richtlinie gilt für Jahresringe für iPhone und iPad.",
+        "updatedText": "20. Juli 2026. Diese Richtlinie gilt für Jahresringe für iPhone und iPad.",
         "storedItemTwo": "Tagebuchinhalte werden nicht an entwicklerbetriebene Server gesendet.",
         "storedItemThree": "Die App erfordert kein Konto.",
         "purchasesTitle": "Käufe und Premium",
@@ -282,9 +282,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Lokale Analyse und Tracking",
         "analysisText": "Die Analyse für Einblicke läuft lokal auf deinem Gerät. Du kannst die lokale KI-Analyse und Einblicke zu Personen in den Einstellungen ausschalten. Wir verwenden keine Statistikwerkzeuge, Werbenetzwerke oder Tracking durch Dritte für Tagebuchinhalte. Käufe werden von Apple verarbeitet.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Das Entsperren erfolgt mit dem integrierten Schutz von iOS. Biometrische Daten verlassen dein Gerät nie.",
+        "biometricText": "Das Entsperren erfolgt mit dem integrierten Schutz von iOS. Biometrische Daten verlassen dein Gerät nie. Wenn du einen separaten Tagebuchcode verwendest, speichert die App nicht den Code selbst, sondern Informationen im Schlüsselbund dieses Geräts, mit denen er sicher überprüft werden kann.",
         "contactTitle": "Kontakt",
-        "contactText": "Fragen zum Datenschutz? Kontaktiere uns über die App-Store-Seite."
+        "contactText": "Fragen zum Datenschutz? Kontaktiere uns unter"
     },
     "es-ES": {
         "backLink": "Volver",
@@ -296,7 +296,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Tu diario se guarda principalmente en tu dispositivo y puede sincronizarse mediante tu iCloud privado si lo activas.",
         "updatedTitle": "Última actualización",
-        "updatedText": "5 de julio de 2026. Esta política se aplica a Anillos del tiempo para iPhone y iPad.",
+        "updatedText": "20 de julio de 2026. Esta política se aplica a Anillos del tiempo para iPhone y iPad.",
         "storedItemTwo": "El contenido del diario no se envía a servidores operados por el desarrollador.",
         "storedItemThree": "La app no requiere una cuenta.",
         "purchasesTitle": "Compras y Premium",
@@ -323,9 +323,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Análisis local y seguimiento",
         "analysisText": "El análisis de reflexiones se ejecuta localmente en tu dispositivo. Puedes desactivar el análisis local con IA y las reflexiones sobre personas en Ajustes. No utilizamos herramientas de análisis, redes publicitarias ni seguimiento de terceros para el contenido del diario. Las compras las gestiona Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "El desbloqueo usa la protección integrada de iOS. Los datos biométricos nunca salen de tu dispositivo.",
+        "biometricText": "El desbloqueo usa la protección integrada de iOS. Los datos biométricos nunca salen de tu dispositivo. Si usas un código separado para el diario, la app no guarda el código, sino información en el llavero (Keychain) del dispositivo que permite verificarlo de forma segura.",
         "contactTitle": "Contacto",
-        "contactText": "¿Tienes preguntas sobre la privacidad? Contacta con nosotros a través de la página de la App Store."
+        "contactText": "¿Tienes preguntas sobre la privacidad? Escríbenos a"
     },
     "es-MX": {
         "backLink": "Volver",
@@ -337,7 +337,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Tu diario se guarda principalmente en tu dispositivo y puede sincronizarse mediante tu iCloud privado si lo activas.",
         "updatedTitle": "Última actualización",
-        "updatedText": "5 de julio de 2026. Esta política se aplica a Anillos del tiempo para iPhone y iPad.",
+        "updatedText": "20 de julio de 2026. Esta política se aplica a Anillos del tiempo para iPhone y iPad.",
         "storedItemTwo": "El contenido del diario no se envía a servidores operados por el desarrollador.",
         "storedItemThree": "La app no requiere una cuenta.",
         "purchasesTitle": "Compras y Premium",
@@ -364,9 +364,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Análisis local y seguimiento",
         "analysisText": "El análisis de reflexiones se ejecuta localmente en tu dispositivo. Puedes desactivar el análisis local con IA y las reflexiones sobre personas en Configuración. No utilizamos herramientas de análisis, redes publicitarias ni seguimiento de terceros para el contenido de tu diario. Las compras las gestiona Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "El desbloqueo usa la protección integrada de iOS. Tus datos biométricos nunca salen de tu dispositivo.",
+        "biometricText": "El desbloqueo usa la protección integrada de iOS. Tus datos biométricos nunca salen de tu dispositivo. Si usas un código separado para el diario, la app no guarda el código, sino información en el llavero (Keychain) del dispositivo que permite verificarlo de forma segura.",
         "contactTitle": "Contacto",
-        "contactText": "¿Tienes preguntas sobre tu privacidad? Contáctanos a través de la página de la App Store."
+        "contactText": "¿Tienes preguntas sobre tu privacidad? Escríbenos a"
     },
     "fi": {
         "backLink": "Takaisin",
@@ -378,7 +378,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Paikallisuus ensin",
         "summaryThreeText": "Päiväkirja tallennetaan ensisijaisesti laitteellesi ja voi synkronoitua yksityisen iCloudisi kautta, jos otat sen käyttöön.",
         "updatedTitle": "Viimeksi päivitetty",
-        "updatedText": "5. heinäkuuta 2026. Tämä käytäntö koskee Vuosirenkaat-sovellusta iPhonessa ja iPadissa.",
+        "updatedText": "20. heinäkuuta 2026. Tämä käytäntö koskee Vuosirenkaat-sovellusta iPhonessa ja iPadissa.",
         "storedItemTwo": "Päiväkirjasisältöä ei lähetetä kehittäjän hallinnoimille palvelimille.",
         "storedItemThree": "Sovellus ei vaadi tiliä.",
         "purchasesTitle": "Ostot ja Premium",
@@ -399,15 +399,15 @@ window.ArsringarPrivacyCopy = {
         "icloudTitle": "iCloud",
         "icloudText": "Jos otat iCloud-synkronoinnin käyttöön, päiväkirja tallennetaan yksityiselle iCloud-tilillesi, jotta se voi synkronoitua laitteidesi välillä. Joitakin pieniä sovellusasetuksia voidaan myös synkronoida iCloudin kautta.",
         "locationTitle": "Paikka ja sää",
-        "locationText": "Jos otat paikan tai sään käyttöön, sovellus käyttää nykyistä sijaintiasi väliaikaisesti kysyäkseen säätä Apple Weatheriltä ja paikannimeä Applen sijaintipalveluilta. Säätiedot ja paikannimi voidaan tallentaa merkintään. Päiväkirja ei tallenna tarkkoja koordinaattejasi.",
+        "locationText": "Jos otat paikan tai sään käyttöön, sovellus käyttää nykyistä sijaintiasi väliaikaisesti kysyäkseen säätä Apple Weatherilta ja paikannimeä Applen sijaintipalveluilta. Säätiedot ja paikannimi voidaan tallentaa merkintään. Päiväkirja ei tallenna tarkkoja koordinaattejasi.",
         "exportsTitle": "Varmuuskopiot ja vienti",
-        "exportsText": "Varmuuskopiot ja viennit voivat sisältää merkintöjä, kuvia, ääntä, säätä, paikannimiä ja analyysitietoja. Ne vaativat salasanan ja salataan ennen tallentamista tai jakamista.",
+        "exportsText": "Varmuuskopiot ja viennit voivat sisältää merkintöjä, kuvia, ääntä, säätä, paikannimiä ja analyysitietoja. Ne vaativat salasanan, ja ne salataan ennen tallentamista tai jakamista.",
         "analysisTitle": "Paikallinen analyysi ja seuranta",
-        "analysisText": "Oivallusten analyysi suoritetaan paikallisesti laitteellasi. Voit poistaa paikallisen tekoälyanalyysin ja henkilöihin perustuvat oivallukset käytöstä asetuksissa. Emme käytä tilastotyökaluja, mainosverkostoja tai kolmannen osapuolen seurantaa päiväkirjan sisältöön. Ostot käsittelee Apple.",
+        "analysisText": "Oivallusten analyysi suoritetaan paikallisesti laitteellasi. Voit poistaa paikallisen tekoälyanalyysin ja henkilöihin liittyvät oivallukset käytöstä asetuksissa. Emme käytä tilastotyökaluja, mainosverkostoja tai kolmannen osapuolen seurantaa päiväkirjan sisältöön. Ostot käsittelee Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Lukitus avataan iOS:n omalla suojauksella. Biometriset tiedot eivät koskaan poistu laitteeltasi.",
-        "contactTitle": "Yhteys",
-        "contactText": "Kysymyksiä yksityisyydestä? Ota yhteyttä App Store -sivun kautta."
+        "biometricText": "Lukitus avataan iOS:n omalla suojauksella. Biometriset tiedot eivät koskaan poistu laitteeltasi. Kun käytät erillistä päiväkirjakoodia, sovellus ei tallenna itse koodia vaan laitteen avainnippuun (Keychain) tietoja, joiden avulla koodi voidaan tarkistaa turvallisesti.",
+        "contactTitle": "Yhteydenotto",
+        "contactText": "Kysymyksiä yksityisyydestä? Ota yhteyttä osoitteeseen"
     },
     "fr-FR": {
         "backLink": "Retour",
@@ -419,7 +419,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Ton journal est principalement stocké sur ton appareil et peut se synchroniser via ton iCloud privé si tu l'actives.",
         "updatedTitle": "Dernière mise à jour",
-        "updatedText": "5 juillet 2026. Cette politique s'applique à Bois de Coeur pour iPhone et iPad.",
+        "updatedText": "20 juillet 2026. Cette politique s'applique à Bois de Coeur pour iPhone et iPad.",
         "storedItemTwo": "Le contenu du journal n'est pas envoyé à des serveurs opérés par le développeur.",
         "storedItemThree": "L'app ne nécessite aucun compte.",
         "purchasesTitle": "Achats et Premium",
@@ -435,20 +435,20 @@ window.ArsringarPrivacyCopy = {
         "title": "Politique de confidentialité",
         "intro": "Ta vie privée est précieuse pour nous.",
         "storedTitle": "Ce que nous conservons",
-        "storedText": "Tes entrées de journal, tes humeurs, tes photos, tes fichiers audio, les dates, les détails météo, les noms de lieux et les métadonnées d'analyse générées localement pour les insights sont stockés dans l'app sur ton appareil.",
+        "storedText": "Tes entrées de journal, tes humeurs, tes photos, tes fichiers audio, les dates, les détails météo, les noms de lieux et les métadonnées d'analyse générées localement pour les éclairages sont stockés dans l'app sur ton appareil.",
         "storedItemOne": "Ces métadonnées peuvent inclure la langue, le nombre de mots, l'humeur et les noms qui reviennent. L'app ne nécessite aucun compte.",
         "icloudTitle": "iCloud",
         "icloudText": "Si tu actives la synchronisation iCloud, ton journal est enregistré dans ton compte iCloud privé afin de se synchroniser entre tes appareils. Certains petits réglages de l'app peuvent aussi se synchroniser via iCloud.",
         "locationTitle": "Lieu et météo",
         "locationText": "Si tu actives le lieu ou la météo, l'app utilise temporairement ta position actuelle pour demander la météo à Apple Weather et un nom de lieu aux services de localisation d'Apple. Les détails météo et le nom du lieu peuvent être enregistrés avec l'entrée. Le journal n'enregistre pas tes coordonnées exactes.",
         "exportsTitle": "Sauvegardes et exportations",
-        "exportsText": "Les sauvegardes et exportations peuvent inclure des entrées, des photos, des fichiers audio, la météo, des noms de lieux et des métadonnées d'analyse. Elles nécessitent un mot de passe et sont chiffrées avant d’être enregistrées ou partagées.",
+        "exportsText": "Les sauvegardes et exportations peuvent inclure des entrées, des photos, des fichiers audio, la météo, des noms de lieux et des métadonnées d'analyse. Elles nécessitent un mot de passe et sont chiffrées avant d'être enregistrées ou partagées.",
         "analysisTitle": "Analyse locale et suivi",
-        "analysisText": "L'analyse des insights s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les insights liés aux personnes dans Réglages. Nous n'utilisons aucun outil d'analyse, réseau publicitaire ou suivi tiers pour le contenu de ton journal. Les achats sont traités par Apple.",
+        "analysisText": "L'analyse des éclairages s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les éclairages liés aux personnes dans Paramètres. Nous n'utilisons aucun outil d'analyse, réseau publicitaire ou suivi tiers pour le contenu de ton journal. Les achats sont traités par Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Le déverrouillage utilise la protection intégrée d'iOS. Tes données biométriques ne quittent jamais ton appareil.",
+        "biometricText": "Le déverrouillage utilise la protection intégrée d'iOS. Tes données biométriques ne quittent jamais ton appareil. Si tu utilises un code séparé pour le journal, l'app ne stocke pas le code lui-même, mais des informations dans le trousseau (Keychain) de l'appareil qui permettent de le vérifier en toute sécurité.",
         "contactTitle": "Contact",
-        "contactText": "Des questions sur la confidentialité ? Contacte-nous via la page de l'App Store."
+        "contactText": "Des questions sur la confidentialité ? Contacte-nous à l'adresse"
     },
     "fr-CA": {
         "backLink": "Retour",
@@ -460,7 +460,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Ton journal est principalement stocké sur ton appareil et peut se synchroniser via ton iCloud privé si tu l'actives.",
         "updatedTitle": "Dernière mise à jour",
-        "updatedText": "5 juillet 2026. Cette politique s'applique à Bois de Coeur pour iPhone et iPad.",
+        "updatedText": "20 juillet 2026. Cette politique s'applique à Bois de Coeur pour iPhone et iPad.",
         "storedItemTwo": "Le contenu du journal n'est pas envoyé à des serveurs opérés par le développeur.",
         "storedItemThree": "L'app ne nécessite aucun compte.",
         "purchasesTitle": "Achats et Premium",
@@ -476,20 +476,20 @@ window.ArsringarPrivacyCopy = {
         "title": "Politique de confidentialité",
         "intro": "Ta vie privée est précieuse pour nous.",
         "storedTitle": "Ce que nous conservons",
-        "storedText": "Tes entrées de journal, tes humeurs, tes photos, tes clips audio, les dates, les détails météo, les noms de lieux et les métadonnées d'analyse générées localement pour les insights sont stockés dans l'app sur ton appareil.",
+        "storedText": "Tes entrées de journal, tes humeurs, tes photos, tes clips audio, les dates, les détails météo, les noms de lieux et les métadonnées d'analyse générées localement pour les éclairages sont stockés dans l'app sur ton appareil.",
         "storedItemOne": "Ces métadonnées peuvent inclure la langue, le nombre de mots, l'humeur et les noms qui reviennent. L'app ne nécessite aucun compte.",
         "icloudTitle": "iCloud",
         "icloudText": "Si tu actives la synchronisation iCloud, ton journal est enregistré dans ton compte iCloud privé afin de se synchroniser entre tes appareils. Certains petits réglages de l'app peuvent aussi se synchroniser via iCloud.",
         "locationTitle": "Localisation et météo",
-        "locationText": "Si tu actives la localisation ou la météo, l'app utilise temporairement ta position actuelle pour demander la météo à Météo d'Apple et un nom de lieu aux services de localisation d'Apple. Les détails météo et le nom du lieu peuvent être enregistrés avec l'entrée. Le journal n'enregistre pas tes coordonnées exactes.",
+        "locationText": "Si tu actives la localisation ou la météo, l'app utilise temporairement ta position actuelle pour demander la météo à Apple Météo et un nom de lieu aux services de localisation d'Apple. Les détails météo et le nom du lieu peuvent être enregistrés avec l'entrée. Le journal n'enregistre pas tes coordonnées exactes.",
         "exportsTitle": "Sauvegardes et exportations",
-        "exportsText": "Les sauvegardes et exportations peuvent inclure des entrées, des photos, des clips audio, la météo, des noms de lieux et des métadonnées d'analyse. Elles nécessitent un mot de passe et sont chiffrées avant d’être enregistrées ou partagées.",
+        "exportsText": "Les sauvegardes et exportations peuvent inclure des entrées, des photos, des clips audio, la météo, des noms de lieux et des métadonnées d'analyse. Elles nécessitent un mot de passe et sont chiffrées avant d'être enregistrées ou partagées.",
         "analysisTitle": "Analyse locale et suivi",
-        "analysisText": "L'analyse des insights s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les insights liés aux personnes dans Réglages. Nous n'utilisons aucun outil d'analyse, réseau publicitaire ou suivi tiers pour le contenu de ton journal. Les achats sont traités par Apple.",
+        "analysisText": "L'analyse des éclairages s'exécute localement sur ton appareil. Tu peux désactiver l'analyse IA locale et les éclairages liés aux personnes dans Paramètres. Nous n'utilisons aucun outil d'analyse, réseau publicitaire ou suivi tiers pour le contenu de ton journal. Les achats sont traités par Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Le déverrouillage utilise la protection intégrée d'iOS. Tes données biométriques ne quittent jamais ton appareil.",
+        "biometricText": "Le déverrouillage utilise la protection intégrée d'iOS. Tes données biométriques ne quittent jamais ton appareil. Si tu utilises un code séparé pour le journal, l'app ne stocke pas le code lui-même, mais des informations dans le trousseau (Keychain) de l'appareil qui permettent de le vérifier en toute sécurité.",
         "contactTitle": "Contact",
-        "contactText": "Des questions sur la vie privée ? Contacte-nous via la page de l'App Store."
+        "contactText": "Des questions sur la vie privée ? Contacte-nous à l'adresse"
     },
     "it": {
         "backLink": "Indietro",
@@ -501,7 +501,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Il diario viene archiviato principalmente sul tuo dispositivo e può sincronizzarsi tramite il tuo iCloud privato se lo attivi.",
         "updatedTitle": "Ultimo aggiornamento",
-        "updatedText": "5 luglio 2026. Questa informativa si applica ad Anelli del tempo per iPhone e iPad.",
+        "updatedText": "20 luglio 2026. Questa informativa si applica ad Anelli del tempo per iPhone e iPad.",
         "storedItemTwo": "Il contenuto del diario non viene inviato a server gestiti dallo sviluppatore.",
         "storedItemThree": "L'app non richiede un account.",
         "purchasesTitle": "Acquisti e Premium",
@@ -528,9 +528,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Analisi locale e tracciamento",
         "analysisText": "L'analisi delle riflessioni viene eseguita localmente sul tuo dispositivo. Puoi disattivare l'analisi IA locale e le riflessioni sulle persone nelle Impostazioni. Non usiamo strumenti di analytics, reti pubblicitarie o tracciamento di terze parti per i contenuti del tuo diario. Gli acquisti sono gestiti da Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Lo sblocco avviene tramite la protezione integrata di iOS. I dati biometrici non lasciano mai il tuo dispositivo.",
+        "biometricText": "Lo sblocco avviene tramite la protezione integrata di iOS. I dati biometrici non lasciano mai il tuo dispositivo. Se usi un codice separato per il diario, l'app non salva il codice stesso, ma nel Portachiavi (Keychain) del dispositivo salva informazioni che consentono di verificarlo in modo sicuro.",
         "contactTitle": "Contatti",
-        "contactText": "Hai domande sulla privacy? Contattaci tramite la pagina dell'App Store."
+        "contactText": "Hai domande sulla privacy? Scrivici a"
     },
     "nl-NL": {
         "backLink": "Terug",
@@ -542,7 +542,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Lokaal eerst",
         "summaryThreeText": "Je dagboek wordt vooral op je apparaat bewaard en kan via je privé-iCloud synchroniseren als je dat inschakelt.",
         "updatedTitle": "Laatst bijgewerkt",
-        "updatedText": "5 juli 2026. Dit beleid geldt voor Jaarringen voor iPhone en iPad.",
+        "updatedText": "20 juli 2026. Dit beleid geldt voor Jaarringen voor iPhone en iPad.",
         "storedItemTwo": "Dagboekinhoud wordt niet naar door de ontwikkelaar beheerde servers gestuurd.",
         "storedItemThree": "De app vereist geen account.",
         "purchasesTitle": "Aankopen en Premium",
@@ -569,9 +569,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Lokale analyse en tracking",
         "analysisText": "De analyse voor inzichten wordt lokaal op je apparaat uitgevoerd. Je kunt lokale AI-analyse en persoonsgerichte inzichten uitschakelen in Instellingen. We gebruiken geen analysetools, advertentienetwerken of tracking door derden voor de inhoud van je dagboek. Aankopen worden door Apple verwerkt.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Ontgrendelen gebeurt met de ingebouwde beveiliging van iOS. Biometrische gegevens verlaten je apparaat nooit.",
+        "biometricText": "Ontgrendelen gebeurt met de ingebouwde beveiliging van iOS. Biometrische gegevens verlaten je apparaat nooit. Als je een aparte dagboekcode gebruikt, bewaart de app niet de code zelf, maar informatie in de sleutelhanger (Keychain) van dit apparaat waarmee de code veilig kan worden gecontroleerd.",
         "contactTitle": "Contact",
-        "contactText": "Vragen over privacy? Neem contact met ons op via de App Store-pagina."
+        "contactText": "Vragen over privacy? Neem contact met ons op via"
     },
     "no": {
         "backLink": "Tilbake",
@@ -583,7 +583,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Lokalt først",
         "summaryThreeText": "Dagboken lagres først og fremst på enheten din og kan synkes via din private iCloud hvis du slår det på.",
         "updatedTitle": "Sist oppdatert",
-        "updatedText": "5. juli 2026. Denne erklæringen gjelder Årringer for iPhone og iPad.",
+        "updatedText": "20. juli 2026. Denne erklæringen gjelder Årringer for iPhone og iPad.",
         "storedItemTwo": "Dagbokinnhold sendes ikke til servere drevet av utvikleren.",
         "storedItemThree": "Appen krever ingen konto.",
         "purchasesTitle": "Kjøp og Premium",
@@ -610,9 +610,9 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Lokal analyse og sporing",
         "analysisText": "Innsiktsanalysen kjører lokalt på enheten din. Du kan slå av lokal AI-analyse og personbaserte innsikter i Innstillinger. Vi bruker ikke analyseverktøy, annonsenettverk eller tredjepartssporing for dagbokinnhold. Kjøp håndteres av Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "Opplåsing skjer med det innebygde vernet i iOS. Biometriske data forlater aldri enheten din.",
+        "biometricText": "Opplåsing skjer med det innebygde vernet i iOS. Biometriske data forlater aldri enheten din. Når du bruker en separat dagbokkode, lagrer appen ikke selve koden, men opplysninger i enhetens nøkkelring (Keychain) som gjør at koden kan kontrolleres på en sikker måte.",
         "contactTitle": "Kontakt",
-        "contactText": "Har du spørsmål om personvern? Kontakt oss via App Store-siden."
+        "contactText": "Har du spørsmål om personvern? Kontakt oss på"
     },
     "pt-BR": {
         "backLink": "Voltar",
@@ -624,7 +624,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "Seu diário fica principalmente no seu dispositivo e pode sincronizar pelo seu iCloud privado se você ativar esse recurso.",
         "updatedTitle": "Última atualização",
-        "updatedText": "5 de julho de 2026. Esta política se aplica ao app Anéis do Tempo para iPhone e iPad.",
+        "updatedText": "20 de julho de 2026. Esta política se aplica ao app Anéis do Tempo para iPhone e iPad.",
         "storedItemTwo": "O conteúdo do diário não é enviado para servidores operados pelo desenvolvedor.",
         "storedItemThree": "O app não exige uma conta.",
         "purchasesTitle": "Compras e Premium",
@@ -649,11 +649,11 @@ window.ArsringarPrivacyCopy = {
         "exportsTitle": "Backups e exportações",
         "exportsText": "Backups e exportações podem incluir anotações, fotos, áudio, dados do clima, nomes de locais e metadados de análise. Eles exigem senha e são criptografados antes de serem salvos ou compartilhados.",
         "analysisTitle": "Análise local e rastreamento",
-        "analysisText": "A análise das reflexões roda localmente no seu dispositivo. Você pode desativar a análise local com IA e as reflexões baseadas em pessoas nos Ajustes. Não usamos ferramentas de estatística, redes de anúncios nem rastreamento de terceiros para o conteúdo do diário. Compras são processadas pela Apple.",
+        "analysisText": "A análise das reflexões roda localmente no seu dispositivo. Você pode desativar a análise local com IA e as reflexões baseadas em pessoas nas Configurações. Não usamos ferramentas de estatística, redes de anúncios nem rastreamento de terceiros para o conteúdo do diário. Compras são processadas pela Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "O desbloqueio é feito com a proteção integrada do iOS. Seus dados biométricos nunca saem do seu dispositivo.",
+        "biometricText": "O desbloqueio é feito com a proteção integrada do iOS. Seus dados biométricos nunca saem do seu dispositivo. Ao usar um código separado para o diário, o app não salva o código em si, mas informações no Keychain do dispositivo que permitem verificá-lo com segurança.",
         "contactTitle": "Contato",
-        "contactText": "Tem dúvidas sobre privacidade? Entre em contato pela página da App Store."
+        "contactText": "Tem dúvidas sobre privacidade? Escreva para"
     },
     "pt-PT": {
         "backLink": "Voltar",
@@ -665,7 +665,7 @@ window.ArsringarPrivacyCopy = {
         "summaryThreeTitle": "Local-first",
         "summaryThreeText": "O teu diário fica sobretudo no teu dispositivo e pode sincronizar através do teu iCloud privado se ativares essa opção.",
         "updatedTitle": "Última atualização",
-        "updatedText": "5 de julho de 2026. Esta política aplica-se à app Anéis do Tempo para iPhone e iPad.",
+        "updatedText": "20 de julho de 2026. Esta política aplica-se à app Anéis do Tempo para iPhone e iPad.",
         "storedItemTwo": "O conteúdo do diário não é enviado para servidores operados pelo programador.",
         "storedItemThree": "A app não exige uma conta.",
         "purchasesTitle": "Compras e Premium",
@@ -692,8 +692,8 @@ window.ArsringarPrivacyCopy = {
         "analysisTitle": "Análise local e rastreio",
         "analysisText": "A análise de reflexões é executada localmente no teu dispositivo. Podes desativar a análise local com IA e as reflexões baseadas em pessoas nas Definições. Não usamos ferramentas de estatística, redes de publicidade nem rastreio de terceiros para o conteúdo do diário. As compras são tratadas pela Apple.",
         "biometricTitle": "Face ID / Touch ID",
-        "biometricText": "O desbloqueio é feito com a proteção integrada do iOS. Os dados biométricos nunca saem do teu dispositivo.",
+        "biometricText": "O desbloqueio é feito com a proteção integrada do iOS. Os dados biométricos nunca saem do teu dispositivo. Ao usares um código separado para o diário, a aplicação não guarda o código em si, mas informações no Keychain do dispositivo que permitem verificá-lo de forma segura.",
         "contactTitle": "Contacto",
-        "contactText": "Dúvidas sobre privacidade? Contacta-nos através da página da App Store."
+        "contactText": "Dúvidas sobre privacidade? Contacta-nos através do endereço"
     }
 };
