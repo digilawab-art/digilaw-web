@@ -60,6 +60,7 @@
                 return exact;
             }
             const prefix = lower.split("-")[0];
+            if (aliases[prefix] && languages.includes(aliases[prefix])) return aliases[prefix];
             return languages.find((lang) => lang.toLowerCase() === prefix) || null;
         };
     }
@@ -68,7 +69,8 @@
         const params = new URLSearchParams(window.location.search);
         const requested = params.get("lang");
         const stored = storedLanguage(storageKey);
-        return [requested, stored, defaultLanguage].map(normalizeLanguage).find(Boolean) || defaultLanguage;
+        const preferred = navigator.languages || [navigator.language];
+        return [requested, stored, ...preferred, defaultLanguage].map(normalizeLanguage).find(Boolean) || defaultLanguage;
     }
 
     function localizedUrl(path, lang) {
@@ -142,9 +144,8 @@
                 config.onLanguageChange({ dictionary, lang: normalized, localizedUrl });
             }
 
-            rememberLanguage(normalized, config.storageKey, normalizeLanguage);
-
             if (updateUrl) {
+                rememberLanguage(normalized, config.storageKey, normalizeLanguage);
                 const url = new URL(window.location.href);
                 url.searchParams.set("lang", normalized);
                 window.history.replaceState({}, "", url);
@@ -175,7 +176,7 @@
             storageKey: config.storageKey
         });
         const requestedLang = new URLSearchParams(window.location.search).get("lang");
-        setLanguage(initialLang, requestedLang !== initialLang);
+        setLanguage(initialLang, Boolean(requestedLang));
 
         return { localizedUrl, normalizeLanguage, setLanguage };
     }

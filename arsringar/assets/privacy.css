@@ -1,18 +1,18 @@
 :root {
     color-scheme: light dark;
-    --paper: #f4efe7;
+    --paper: #fcf9f1;
     --paper-deep: #ebe1d3;
-    --ink: #201c19;
-    --muted: #655d56;
+    --ink: #143b30;
+    --muted: #36493f;
     --line: rgba(32, 28, 25, 0.14);
     --surface: rgba(255, 252, 247, 0.78);
     --surface-solid: #fffaf3;
-    --sage: #526f5a;
+    --sage: #36684e;
     --sage-soft: #dfe8de;
     --clay: #9d5c3d;
     --shadow: 0 24px 80px rgba(64, 48, 36, 0.12);
-    --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --serif: Newsreader, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --sans: "DM Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,18 +48,6 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(32, 28, 25, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(32, 28, 25, 0.025) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: linear-gradient(180deg, black, transparent 76%);
-}
-
 a {
     color: var(--sage);
 }
@@ -86,11 +74,11 @@ a {
     min-height: 38px;
     color: var(--ink);
     text-decoration: none;
-    font-weight: 760;
+    font-weight: 570;
 }
 
 .back-link::before {
-    content: "<";
+    content: "←";
     display: inline-grid;
     place-items: center;
     width: 28px;
@@ -111,28 +99,24 @@ a {
     background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
 }
 
-.lang-switcher-label {
-    color: var(--muted);
-    font: 760 0.74rem/1 var(--sans);
-    text-transform: uppercase;
-}
-
 .lang-switcher select {
     min-width: 178px;
     height: 30px;
     border: 0;
     border-radius: 999px;
-    padding: 0 30px 0 12px;
+    padding: 0 8px;
     background: var(--ink);
     color: var(--paper);
     cursor: pointer;
-    font: 760 0.82rem/1 var(--sans);
+    font: 500 .9rem/1 var(--sans);
 }
 
 .policy-shell {
     position: relative;
     z-index: 1;
-    width: min(980px, 100%);
+    width: min(900px, 100%);
+    overflow-wrap: anywhere;
+
     margin: 0 auto;
     padding: 66px 24px 80px;
 }
@@ -167,7 +151,8 @@ h1 {
     font-family: var(--serif);
     font-size: 3.15rem;
     line-height: 1.04;
-    font-weight: 560;
+    font-weight: 480;
+    letter-spacing: -.035em;
 }
 
 .intro {
@@ -265,6 +250,8 @@ footer {
         padding-top: 14px;
     }
 
+    .lang-switcher svg { display: none }
+
     .back-link {
         max-width: 122px;
         line-height: 1.2;
@@ -272,12 +259,12 @@ footer {
 
     .lang-switcher {
         gap: 7px;
-        padding-left: 10px;
+        padding-left: 5px;
     }
 
     .lang-switcher select {
-        min-width: 142px;
-        max-width: 48vw;
+        min-width: 0;
+        max-width: 45vw;
     }
 
     .policy-shell {
@@ -296,7 +283,8 @@ footer {
     }
 
     h1 {
-        font-size: 2.35rem;
+        font-size: clamp(1.95rem, 8vw, 2.5rem);
+        hyphens: auto;
     }
 
     .intro {

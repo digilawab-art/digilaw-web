@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 460" fill="none" stroke="#e0c58d" stroke-opacity=".16">
+ <defs>
+  <path id="ring" d="M-272-58C-238-225-135-277 8-272S223-212 267-39C312 124 117 327-56 261S-310 96-272-58Z" vector-effect="non-scaling-stroke"/>
+  <g id="band">
+   <use href="#ring"/><use href="#ring" transform="scale(.95) rotate(3)"/><use href="#ring" transform="scale(.89) rotate(6)"/>
+   <use href="#ring" transform="scale(.86) rotate(8)"/><use href="#ring" transform="scale(.8) rotate(10)"/>
+   <use href="#ring" transform="scale(.75) rotate(13)"/><use href="#ring" transform="scale(.7) rotate(16)"/>
+  </g>
+  <g id="wood">
+   <use href="#band" transform="scale(1.46) rotate(-17)"/><use href="#band"/>
+   <use href="#band" transform="scale(.64) rotate(15)"/><use href="#band" transform="scale(.4) rotate(26)"/>
+  </g>
+ </defs>
+ <use href="#wood" transform="translate(-60 380)"/><use href="#wood" transform="translate(1430 66) rotate(175)"/>
+</svg>
