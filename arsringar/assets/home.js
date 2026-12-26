@@ -9,31 +9,55 @@
         ["year-ring", "ring", "ringText"],
         ["letter", "letter", "letterText"]
     ];
-    let current, copy, locale;
+    let current;
+    const select = document.getElementById("language-select");
+    const today = document.getElementById("today");
+    const languages = document.querySelectorAll("#languages a");
+    const screenPath = lang => "/arsringar/screens/" + (lang === "en" ? "en-US" : lang) + "-";
 
-    function updatePage({ dictionary, lang }) {
-        copy = dictionary;
-        locale = lang === "en" ? "en-US" : lang;
-        document.getElementById("language-name").textContent = copy.languageName.split(" (")[0];
-        document.querySelector("select").setAttribute("aria-label", copy.language);
-        menu.setAttribute("aria-label", copy.menu);
-        for (const key of ["close", "prev", "next"]) {
-            dialog.querySelector("." + key).setAttribute("aria-label", copy[key]);
-        }
-        document.querySelectorAll(".store img").forEach(image => {
-            image.src = "assets/badges/" + copy.badge + ".svg";
-            image.alt = copy.download;
+    // Only the original, shared campaign URL detects the visitor's language.
+    // Every locale URL works independently of scripts and stored preferences.
+    if (window.ArsringarHomeCopy) {
+        window.ArsringarI18n.initPage({
+            copy: window.ArsringarHomeCopy,
+            linkedPages: [{ id: "privacy-link", path: "/arsringar/privacy.html" }],
+            onLanguageChange({ dictionary: copy, lang }) {
+                select.value = lang;
+                document.getElementById("language-name").textContent = copy.languageName.split(" (")[0];
+                select.setAttribute("aria-label", copy.language);
+                menu.setAttribute("aria-label", copy.menu);
+                for (const key of ["close", "prev", "next"]) {
+                    dialog.querySelector("." + key).setAttribute("aria-label", copy[key]);
+                }
+                document.querySelectorAll(".store img").forEach(image => {
+                    image.src = "/arsringar/assets/badges/" + copy.badge + ".svg";
+                    image.alt = copy.download;
+                });
+                today.src = screenPath(lang) + "today.webp";
+                today.alt = copy.gallery + " · " + copy.brand;
+            }
         });
-        document.getElementById("today").src = "screens/" + locale + "-today.webp";
-        document.getElementById("today").alt = copy.gallery + " · " + copy.brand;
     }
-
-    window.ArsringarI18n.initPage({
-        copy: window.ArsringarHomeCopy,
-        titleKey: "brand",
-        descriptionKey: "intro",
-        linkedPages: [{ id: "privacy-link", path: "privacy.html" }],
-        onLanguageChange: updatePage
+    const language = select.value;
+    window.addEventListener("pageshow", () => { select.value = language; });
+    function remember(link) {
+        try {
+            localStorage.setItem("arsringar-language", link.dataset.locale);
+        } catch {
+            // Language links also work with storage disabled.
+        }
+    }
+    for (const link of languages) {
+        link.addEventListener("click", () => remember(link));
+    }
+    select.addEventListener("change", () => {
+        const link = Array.from(languages).find(a => a.dataset.locale === select.value);
+        const url = new URL(link.href);
+        url.search = location.search;
+        url.searchParams.delete("lang");
+        url.hash = location.hash;
+        remember(link);
+        location.assign(url);
     });
 
     function showMenu(open) {
@@ -54,10 +78,11 @@
     function showView(index) {
         current = (index + views.length) % views.length;
         const [name, title, description] = views[current];
-        screen.src = "screens/" + locale + "-" + name + ".webp";
-        screen.alt = copy[title];
-        document.getElementById("view-title").textContent = copy[title];
-        document.getElementById("view-description").textContent = copy[description];
+        const text = key => document.querySelector('[data-i18n="' + key + '"]').textContent;
+        screen.src = screenPath(language) + name + ".webp";
+        screen.alt = text(title);
+        document.getElementById("view-title").textContent = text(title);
+        document.getElementById("view-description").textContent = text(description);
         document.getElementById("position").textContent = (current + 1) + " / " + views.length;
     }
     document.querySelectorAll("[data-view]").forEach(button => {
